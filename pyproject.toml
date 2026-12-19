@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "continuous-controls"
+version = "0.1.0"
+description = "Continuous controls monitoring and audit analytics over ERP data, with evidence packs"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Dabeer Ul Haq" }]
+keywords = ["internal-audit", "sox", "continuous-controls-monitoring", "erp", "audit-analytics", "fraud-detection", "benford"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = ["numpy>=1.26", "pandas>=2.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+ccm = "ccm.cli:main"
+
+[project.urls]
+Repository = "https://github.com/dabeeruhlaq12-cell/continuous-controls"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "SIM108", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/ccm"]
+ignore_missing_imports = true
+warn_unused_ignores = false

@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest
+
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Re-run the published benchmark
+        run: ccm benchmark --dev-seed 1 --test-seeds 21,22,23,24,25 --out build/results
+      - name: Detection counts must match the committed results
+        run: |
+          python - <<'PY'
+          import json
+          a = json.load(open("results/benchmark.json"))["test"]
+          b = json.load(open("build/results/benchmark.json"))["test"]
+          keys = ("seeded", "detected", "findings", "tp_strict", "decoy_hits")
+          diff = {c: [(k, a[c][k], b[c][k]) for k in keys if a[c][k] != b[c][k]] for c in a}
+          diff = {c: d for c, d in diff.items() if d}
+          print(diff or "identical")
+          raise SystemExit(1 if diff else 0)
+          PY
+      - name: Demo end to end
+        run: ccm demo --out build/demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-report
+          path: build/demo/report

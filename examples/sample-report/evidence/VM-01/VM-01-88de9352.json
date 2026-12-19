@@ -1,0 +1,108 @@
+{
+  "finding_id": "VM-01-88de9352",
+  "control_id": "VM-01",
+  "control": "Vendor bank account changed shortly before payment",
+  "title": "Malwa Roadlines Ltd: paid to a new bank account 8 day(s) after it was changed",
+  "severity": "medium",
+  "risk_score": 6.716,
+  "anomaly_percentile": 0.9975,
+  "amount_at_risk_inr": 713118.16,
+  "keys": {
+    "payments": [
+      "2000003220"
+    ],
+    "vendor_changes": [
+      "CH000080"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10254"
+    ],
+    "users": [
+      "U030",
+      "U034"
+    ]
+  },
+  "reasoning": [
+    "Vendor V10254 (Malwa Roadlines Ltd): bank account changed from 61261688160599 to 99675184907402 by U034 on 05 Jan 2026 10:19, with no change-request reference.",
+    "Payment 2000003220 of \u20b97,13,118.16 went to the new account 8.2 day(s) later, released by U030."
+  ],
+  "attributes": {
+    "reverted": false
+  },
+  "evidence": {
+    "vendor_changes": [
+      {
+        "change_id": "CH000080",
+        "vendor_id": "V10254",
+        "field": "bank_account",
+        "old_value": "61261688160599",
+        "new_value": "99675184907402",
+        "changed_by": "U034",
+        "changed_at": "2026-01-05 10:19",
+        "request_ref": ""
+      },
+      {
+        "change_id": "CH000081",
+        "vendor_id": "V10254",
+        "field": "ifsc",
+        "old_value": "BARB0065192",
+        "new_value": "KKBK0367816",
+        "changed_by": "U034",
+        "changed_at": "2026-01-05 10:19",
+        "request_ref": ""
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000003220",
+        "invoice_id": "5100003643",
+        "vendor_id": "V10254",
+        "amount": "7,13,118.16",
+        "bank_account": "99675184907402",
+        "ifsc": "KKBK0367816",
+        "paid_at": "2026-01-13 15:48",
+        "released_by": "U030"
+      }
+    ]
+  },
+  "procedure": "For each bank-account change, find payments to that vendor within the window that went to the new account. High severity when the change was reversed within the revert window; medium when the change carries no change-request reference. Changes that return a vendor to an account it used before are not counted as new changes.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "vendor_changes": "4dbb6c67f296ec6bd5d1a6e7630bb447d8fd06974f02f823e4b332b15caab7f5"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "e48baf6da2e1bf4fbf61565a4d6dad968d76dd89e866f23947e1eb7fc76ebd76"
+}

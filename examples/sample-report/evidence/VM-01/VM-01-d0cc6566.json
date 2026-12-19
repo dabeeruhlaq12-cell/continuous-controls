@@ -1,0 +1,130 @@
+{
+  "finding_id": "VM-01-d0cc6566",
+  "control_id": "VM-01",
+  "control": "Vendor bank account changed shortly before payment",
+  "title": "Narmada Polymers Ltd: paid to a new bank account 9 day(s) after it was changed",
+  "severity": "high",
+  "risk_score": 9.1597,
+  "anomaly_percentile": 0.9972,
+  "amount_at_risk_inr": 515817.91,
+  "keys": {
+    "payments": [
+      "2000003218"
+    ],
+    "vendor_changes": [
+      "CH000074",
+      "CH000076"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10158"
+    ],
+    "users": [
+      "U032",
+      "U033"
+    ]
+  },
+  "reasoning": [
+    "Vendor V10158 (Narmada Polymers Ltd): bank account changed from 49302348350379 to 41076599596670 by U033 on 21 Jan 2026 11:21, with no change-request reference.",
+    "Payment 2000003218 of \u20b95,15,817.91 went to the new account 9.2 day(s) later, released by U032.",
+    "The account was switched back to 49302348350379 by U033 on 06 Mar 2026, 43 days after the first change."
+  ],
+  "attributes": {
+    "reverted": true
+  },
+  "evidence": {
+    "vendor_changes": [
+      {
+        "change_id": "CH000074",
+        "vendor_id": "V10158",
+        "field": "bank_account",
+        "old_value": "49302348350379",
+        "new_value": "41076599596670",
+        "changed_by": "U033",
+        "changed_at": "2026-01-21 11:21",
+        "request_ref": ""
+      },
+      {
+        "change_id": "CH000075",
+        "vendor_id": "V10158",
+        "field": "ifsc",
+        "old_value": "BARB0720878",
+        "new_value": "KKBK0640192",
+        "changed_by": "U033",
+        "changed_at": "2026-01-21 11:21",
+        "request_ref": ""
+      },
+      {
+        "change_id": "CH000076",
+        "vendor_id": "V10158",
+        "field": "bank_account",
+        "old_value": "41076599596670",
+        "new_value": "49302348350379",
+        "changed_by": "U033",
+        "changed_at": "2026-03-06 10:24",
+        "request_ref": ""
+      },
+      {
+        "change_id": "CH000077",
+        "vendor_id": "V10158",
+        "field": "ifsc",
+        "old_value": "KKBK0640192",
+        "new_value": "BARB0720878",
+        "changed_by": "U033",
+        "changed_at": "2026-03-06 10:24",
+        "request_ref": ""
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000003218",
+        "invoice_id": "5100003641",
+        "vendor_id": "V10158",
+        "amount": "5,15,817.91",
+        "bank_account": "41076599596670",
+        "ifsc": "KKBK0640192",
+        "paid_at": "2026-01-30 16:46",
+        "released_by": "U032"
+      }
+    ]
+  },
+  "procedure": "For each bank-account change, find payments to that vendor within the window that went to the new account. High severity when the change was reversed within the revert window; medium when the change carries no change-request reference. Changes that return a vendor to an account it used before are not counted as new changes.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "vendor_changes": "4dbb6c67f296ec6bd5d1a6e7630bb447d8fd06974f02f823e4b332b15caab7f5"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "3b61dd6beecce0cd0fd64e5f4fbce96c6822064cc3df3ee3c458f69f25ae0ae1"
+}

@@ -1,0 +1,93 @@
+{
+  "finding_id": "GL-01-3baf19c8",
+  "control_id": "GL-01",
+  "control": "Round-sum manual journals",
+  "title": "Round-sum journal JE0002341 for \u20b91,00,000",
+  "severity": "medium",
+  "risk_score": 5.059,
+  "anomaly_percentile": 0.9763,
+  "amount_at_risk_inr": 100000.0,
+  "keys": {
+    "journal_entries": [
+      "JE0002341"
+    ]
+  },
+  "entities": {
+    "users": [
+      "U038"
+    ]
+  },
+  "reasoning": [
+    "Manual journal JE0002341 for \u20b91,00,000.00 (an exact multiple of \u20b910,000) posted by U038 on 13 Oct 2025 15:41, approved by U014.",
+    "Debit account(s): 1700 Advances to suppliers. Description: 'Advance to contractor against work order'.",
+    "The same accounts and amount do not recur in other months, so this is not a standard entry."
+  ],
+  "attributes": {},
+  "evidence": {
+    "journal_entries": [
+      {
+        "je_id": "JE0002341",
+        "line_no": "1",
+        "account": "1700",
+        "debit": "1,00,000.00",
+        "credit": "0.00",
+        "source": "MANUAL",
+        "description": "Advance to contractor against work order",
+        "posted_by": "U038",
+        "posted_at": "2025-10-13 15:41",
+        "approved_by": "U014",
+        "approved_at": "2025-10-13 18:41"
+      },
+      {
+        "je_id": "JE0002341",
+        "line_no": "2",
+        "account": "1200",
+        "debit": "0.00",
+        "credit": "1,00,000.00",
+        "source": "MANUAL",
+        "description": "Advance to contractor against work order",
+        "posted_by": "U038",
+        "posted_at": "2025-10-13 15:41",
+        "approved_by": "U014",
+        "approved_at": "2025-10-13 18:41"
+      }
+    ]
+  },
+  "procedure": "Manual journals at or above the minimum amount whose total is an exact multiple of the rounding unit. Entries recurring with the same accounts and amount in at least the minimum number of months are standard entries and are excluded. High severity for suspense or miscellaneous accounts, or the last three days of a quarter.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "journal_entries": "21eb8fca41c72662c2fcaef56ba6f56adaa1b463262a297fdacd8b1649e4cd70"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "70a4d222fccf001d3d0d930dcae7fe4a0bf729d2d9c1a6f23355435df4187ec2"
+}

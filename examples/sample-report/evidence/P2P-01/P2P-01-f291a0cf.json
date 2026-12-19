@@ -1,0 +1,140 @@
+{
+  "finding_id": "P2P-01-f291a0cf",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "2 POs to V10042 totalling \u20b96,07,420 (limit \u20b95,00,000)",
+  "severity": "medium",
+  "risk_score": 4.1395,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 107419.5,
+  "keys": {
+    "purchase_orders": [
+      "4500002237",
+      "4500001522"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10042"
+    ],
+    "users": [
+      "U007"
+    ]
+  },
+  "reasoning": [
+    "Buyer U007 (ASONI) raised 2 POs to vendor V10042 within 1 day(s), each below the \u20b95,00,000 approval limit, totalling \u20b96,07,419.50.",
+    "PO 4500002237 on 15 Dec 2025 14:08 for \u20b93,49,750.73, approved by U013.",
+    "PO 4500001522 on 16 Dec 2025 17:47 for \u20b92,57,668.77, approved by U012.",
+    "As one order, \u20b96,07,419.50 would have needed an approver with a limit above \u20b95,00,000."
+  ],
+  "attributes": {
+    "limit": 500000.0,
+    "span_days": 1
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500002237",
+        "vendor_id": "V10042",
+        "plant": "P300",
+        "material_group": "MRO",
+        "created_by": "U007",
+        "created_at": "2025-12-15 14:08",
+        "approved_by": "U013",
+        "approved_at": "2025-12-16 16:49",
+        "total_amount": "3,49,750.73"
+      },
+      {
+        "po_id": "4500001522",
+        "vendor_id": "V10042",
+        "plant": "P300",
+        "material_group": "MRO",
+        "created_by": "U007",
+        "created_at": "2025-12-16 17:47",
+        "approved_by": "U012",
+        "approved_at": "2025-12-17 12:36",
+        "total_amount": "2,57,668.77"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500001522",
+        "line_no": "1",
+        "material": "Bearing 6204",
+        "qty": "4,613.00",
+        "unit_price": "47.27",
+        "amount": "2,18,056.51"
+      },
+      {
+        "po_id": "4500001522",
+        "line_no": "2",
+        "material": "Bearing 6204",
+        "qty": "838.00",
+        "unit_price": "47.27",
+        "amount": "39,612.26"
+      },
+      {
+        "po_id": "4500002237",
+        "line_no": "1",
+        "material": "Bearing 6204",
+        "qty": "2,403.00",
+        "unit_price": "47.27",
+        "amount": "1,13,589.81"
+      },
+      {
+        "po_id": "4500002237",
+        "line_no": "2",
+        "material": "Bearing 6204",
+        "qty": "3,670.00",
+        "unit_price": "47.27",
+        "amount": "1,73,480.90"
+      },
+      {
+        "po_id": "4500002237",
+        "line_no": "3",
+        "material": "Bearing 6204",
+        "qty": "1,326.00",
+        "unit_price": "47.27",
+        "amount": "62,680.02"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "f73fd3e39b6a5b1e80e0316b44e72dceac10184fe86af8f2e4d92bab04d95d4b"
+}

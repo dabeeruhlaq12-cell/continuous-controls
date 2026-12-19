@@ -1,0 +1,97 @@
+{
+  "finding_id": "P2P-02-e1549094",
+  "control_id": "P2P-02",
+  "control": "PO approved beyond delegated authority",
+  "title": "PO 4500003238 (\u20b994,012) approved by U007",
+  "severity": "high",
+  "risk_score": 6.0512,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 94011.76,
+  "keys": {
+    "purchase_orders": [
+      "4500003238"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10291"
+    ],
+    "users": [
+      "U007"
+    ]
+  },
+  "reasoning": [
+    "PO 4500003238 created by U007, approved by U007 on 05 Feb 2026 12:08.",
+    "PO value \u20b994,011.76 exceeds approver U007's limit of \u20b90."
+  ],
+  "attributes": {},
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500003238",
+        "vendor_id": "V10291",
+        "plant": "P300",
+        "material_group": "SVC",
+        "created_by": "U007",
+        "created_at": "2026-02-05 11:13",
+        "approved_by": "U007",
+        "approved_at": "2026-02-05 12:08",
+        "total_amount": "94,011.76"
+      }
+    ],
+    "approval_limits": [],
+    "user_roles": [
+      {
+        "user_id": "U007",
+        "role_id": "Z_BUYER",
+        "valid_from": "2023-02-02",
+        "valid_to": "9999-12-31"
+      },
+      {
+        "user_id": "U007",
+        "role_id": "Z_PURCH_LEAD",
+        "valid_from": "2025-05-28",
+        "valid_to": "9999-12-31"
+      }
+    ]
+  },
+  "procedure": "Join each PO's approver to the delegation-of-authority table and their roles on the approval date. A PO whose value exceeds the approver's limit, or whose approver held no PO approval permission, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "approval_limits": "9bf2ce2e5aa325415df104c415f10052a577948694f0b40f8cbaadb70e245d72",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75",
+      "user_roles": "af968456b0c97e373f4146b5c240bb052e0d7208f73624979379d606ee25a49d"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "0668cffc4c813fc014a57ba3e839877ba5787d1782d8b51f76b0b155b48e31d3"
+}

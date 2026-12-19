@@ -1,0 +1,130 @@
+{
+  "finding_id": "VM-01-f1ad0373",
+  "control_id": "VM-01",
+  "control": "Vendor bank account changed shortly before payment",
+  "title": "Vindhya Bearings Ltd: paid to a new bank account 2 day(s) after it was changed",
+  "severity": "high",
+  "risk_score": 9.3239,
+  "anomaly_percentile": 0.9997,
+  "amount_at_risk_inr": 585299.56,
+  "keys": {
+    "payments": [
+      "2000003215"
+    ],
+    "vendor_changes": [
+      "CH000062",
+      "CH000064"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10170"
+    ],
+    "users": [
+      "U031",
+      "U033"
+    ]
+  },
+  "reasoning": [
+    "Vendor V10170 (Vindhya Bearings Ltd): bank account changed from 70718272293635 to 9275399439986 by U033 on 22 Oct 2025 10:04, with no change-request reference.",
+    "Payment 2000003215 of \u20b95,85,299.56 went to the new account 2.2 day(s) later, released by U031.",
+    "The account was switched back to 70718272293635 by U033 on 27 Oct 2025, 5 days after the first change."
+  ],
+  "attributes": {
+    "reverted": true
+  },
+  "evidence": {
+    "vendor_changes": [
+      {
+        "change_id": "CH000062",
+        "vendor_id": "V10170",
+        "field": "bank_account",
+        "old_value": "70718272293635",
+        "new_value": "9275399439986",
+        "changed_by": "U033",
+        "changed_at": "2025-10-22 10:04",
+        "request_ref": ""
+      },
+      {
+        "change_id": "CH000063",
+        "vendor_id": "V10170",
+        "field": "ifsc",
+        "old_value": "SBIN0602015",
+        "new_value": "SBIN0639358",
+        "changed_by": "U033",
+        "changed_at": "2025-10-22 10:04",
+        "request_ref": ""
+      },
+      {
+        "change_id": "CH000064",
+        "vendor_id": "V10170",
+        "field": "bank_account",
+        "old_value": "9275399439986",
+        "new_value": "70718272293635",
+        "changed_by": "U033",
+        "changed_at": "2025-10-27 12:37",
+        "request_ref": ""
+      },
+      {
+        "change_id": "CH000065",
+        "vendor_id": "V10170",
+        "field": "ifsc",
+        "old_value": "SBIN0639358",
+        "new_value": "SBIN0602015",
+        "changed_by": "U033",
+        "changed_at": "2025-10-27 12:37",
+        "request_ref": ""
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000003215",
+        "invoice_id": "5100003638",
+        "vendor_id": "V10170",
+        "amount": "5,85,299.56",
+        "bank_account": "9275399439986",
+        "ifsc": "SBIN0639358",
+        "paid_at": "2025-10-24 15:16",
+        "released_by": "U031"
+      }
+    ]
+  },
+  "procedure": "For each bank-account change, find payments to that vendor within the window that went to the new account. High severity when the change was reversed within the revert window; medium when the change carries no change-request reference. Changes that return a vendor to an account it used before are not counted as new changes.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "vendor_changes": "4dbb6c67f296ec6bd5d1a6e7630bb447d8fd06974f02f823e4b332b15caab7f5"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "37e02fc353505afc4569faba680feb3218b1e5ae987a94612ee3a8ec74f3858d"
+}

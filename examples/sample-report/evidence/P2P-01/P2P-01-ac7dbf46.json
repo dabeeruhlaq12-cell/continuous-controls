@@ -1,0 +1,132 @@
+{
+  "finding_id": "P2P-01-ac7dbf46",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "2 POs to V10262 totalling \u20b91,27,747 (limit \u20b91,00,000)",
+  "severity": "medium",
+  "risk_score": 3.1538,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 27747.42,
+  "keys": {
+    "purchase_orders": [
+      "4500002189",
+      "4500001149"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10262"
+    ],
+    "users": [
+      "U003"
+    ]
+  },
+  "reasoning": [
+    "Buyer U003 (ASONI) raised 2 POs to vendor V10262 within 1 day(s), each below the \u20b91,00,000 approval limit, totalling \u20b91,27,747.42.",
+    "PO 4500002189 on 19 Nov 2025 11:20 for \u20b958,638.16, approved by U011.",
+    "PO 4500001149 on 20 Nov 2025 15:26 for \u20b969,109.26, approved by U010.",
+    "As one order, \u20b91,27,747.42 would have needed an approver with a limit above \u20b91,00,000."
+  ],
+  "attributes": {
+    "limit": 100000.0,
+    "span_days": 1
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500002189",
+        "vendor_id": "V10262",
+        "plant": "P300",
+        "material_group": "RAW",
+        "created_by": "U003",
+        "created_at": "2025-11-19 11:20",
+        "approved_by": "U011",
+        "approved_at": "2025-11-19 15:28",
+        "total_amount": "58,638.16"
+      },
+      {
+        "po_id": "4500001149",
+        "vendor_id": "V10262",
+        "plant": "P100",
+        "material_group": "RAW",
+        "created_by": "U003",
+        "created_at": "2025-11-20 15:26",
+        "approved_by": "U010",
+        "approved_at": "2025-11-20 16:56",
+        "total_amount": "69,109.26"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500001149",
+        "line_no": "1",
+        "material": "HR coil",
+        "qty": "17.00",
+        "unit_price": "2,094.22",
+        "amount": "35,601.74"
+      },
+      {
+        "po_id": "4500001149",
+        "line_no": "2",
+        "material": "HR coil",
+        "qty": "16.00",
+        "unit_price": "2,094.22",
+        "amount": "33,507.52"
+      },
+      {
+        "po_id": "4500002189",
+        "line_no": "1",
+        "material": "HR coil",
+        "qty": "16.00",
+        "unit_price": "2,094.22",
+        "amount": "33,507.52"
+      },
+      {
+        "po_id": "4500002189",
+        "line_no": "2",
+        "material": "HR coil",
+        "qty": "12.00",
+        "unit_price": "2,094.22",
+        "amount": "25,130.64"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "bd6d7a51c0127bfd0b893071da0250820f328c002076e1d89d53653c02bf93fe"
+}

@@ -1,0 +1,110 @@
+{
+  "finding_id": "GL-02-3c5be751",
+  "control_id": "GL-02",
+  "control": "Manual journals at unusual times",
+  "title": "Journal JE0002380 posted Wed 17 Sep 23:03",
+  "severity": "high",
+  "risk_score": 7.0486,
+  "anomaly_percentile": 0.9953,
+  "amount_at_risk_inr": 94170.23,
+  "keys": {
+    "journal_entries": [
+      "JE0002380"
+    ]
+  },
+  "entities": {
+    "users": [
+      "U037"
+    ]
+  },
+  "reasoning": [
+    "Manual journal JE0002380 for \u20b994,170.23 was posted by U037 at 23:03 on Wednesday 17 Sep 2025, outside business hours (07:00-21:00).",
+    "It has no independent approval.",
+    "It is outside the month-end close window."
+  ],
+  "attributes": {},
+  "evidence": {
+    "journal_entries": [
+      {
+        "je_id": "JE0002380",
+        "line_no": "1",
+        "account": "5900",
+        "debit": "94,170.23",
+        "credit": "0.00",
+        "source": "MANUAL",
+        "description": "Reclass to suspense pending details",
+        "posted_by": "U037",
+        "posted_at": "2025-09-17 23:03",
+        "approved_by": "",
+        "approved_at": ""
+      },
+      {
+        "je_id": "JE0002380",
+        "line_no": "2",
+        "account": "2900",
+        "debit": "0.00",
+        "credit": "94,170.23",
+        "source": "MANUAL",
+        "description": "Reclass to suspense pending details",
+        "posted_by": "U037",
+        "posted_at": "2025-09-17 23:03",
+        "approved_by": "",
+        "approved_at": ""
+      }
+    ],
+    "access_log": [
+      {
+        "event_id": "EV0019996",
+        "user_id": "U037",
+        "ts": "2025-09-17 23:03",
+        "event": "TCODE",
+        "detail": "FB50 post journal JE0002380"
+      },
+      {
+        "event_id": "EV0019997",
+        "user_id": "U037",
+        "ts": "2025-09-17 23:22",
+        "event": "LOGOUT",
+        "detail": "SAPGUI"
+      }
+    ]
+  },
+  "procedure": "Manual journals posted on a weekend day, a company holiday, or outside business hours. Weekend or holiday entries inside the month-end close window, within business hours and approved by a different user, are expected close activity and are excluded.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "access_log": "f86ce69139c0aef9f3eb51a0db4252bf49adeeab54a11bfa73837491680484da",
+      "journal_entries": "21eb8fca41c72662c2fcaef56ba6f56adaa1b463262a297fdacd8b1649e4cd70"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "ae49fb3b2254c94211704422805fe47dab504a44740be6cf7c1a358ffdaeeb65"
+}

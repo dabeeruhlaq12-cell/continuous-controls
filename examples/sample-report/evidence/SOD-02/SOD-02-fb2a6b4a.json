@@ -1,0 +1,97 @@
+{
+  "finding_id": "SOD-02-fb2a6b4a",
+  "control_id": "SOD-02",
+  "control": "Conflicting duties exercised",
+  "title": "U025 paid invoice they posted (5100003631)",
+  "severity": "high",
+  "risk_score": 6.8912,
+  "anomaly_percentile": 0.9911,
+  "amount_at_risk_inr": 82622.04,
+  "keys": {
+    "payments": [
+      "2000003208"
+    ]
+  },
+  "entities": {
+    "users": [
+      "U025"
+    ],
+    "vendors": [
+      "V10160"
+    ]
+  },
+  "reasoning": [
+    "Rule SOD-R05.",
+    "Invoice 5100003631 was posted by U025 on 01 May 2025 and payment 2000003208 of \u20b982,622.04 was released by the same user on 02 May 2025."
+  ],
+  "attributes": {
+    "rule": "SOD-R05"
+  },
+  "evidence": {
+    "invoices": [
+      {
+        "invoice_id": "5100003631",
+        "vendor_id": "V10160",
+        "vendor_invoice_no": "GST/00031",
+        "invoice_date": "2025-04-29",
+        "po_id": "",
+        "net_amount": "70,018.68",
+        "gst_amount": "12,603.36",
+        "gross_amount": "82,622.04",
+        "posted_by": "U025",
+        "posted_at": "2025-05-01 17:18",
+        "due_date": "2025-05-04"
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000003208",
+        "invoice_id": "5100003631",
+        "vendor_id": "V10160",
+        "amount": "82,622.04",
+        "bank_account": "50815445047091",
+        "ifsc": "SBIN0559930",
+        "paid_at": "2025-05-02 15:11",
+        "released_by": "U025"
+      }
+    ]
+  },
+  "procedure": "Join the user on each step of a document chain: PO creator and approver, PO creator and goods-receipt poster, goods-receipt and invoice poster, invoice poster and payment releaser, vendor creator or recent vendor changer and payment releaser, journal poster and approver. Steps inside a mitigation window are excluded.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "invoices": "bf27eb7230429561ffc0b3f694d7d262918b6c23acd00d772635eecc0bd52513",
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "3c0319b0205bde2ad20bd0f5f00151f26345d35101fde9697884bfe7ac9c4789"
+}

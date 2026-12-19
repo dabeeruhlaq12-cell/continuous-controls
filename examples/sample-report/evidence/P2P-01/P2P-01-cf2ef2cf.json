@@ -1,0 +1,116 @@
+{
+  "finding_id": "P2P-01-cf2ef2cf",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "2 POs to V10147 totalling \u20b91,45,312 (limit \u20b91,00,000)",
+  "severity": "medium",
+  "risk_score": 3.4856,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 45312.44,
+  "keys": {
+    "purchase_orders": [
+      "4500000150",
+      "4500001635"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10147"
+    ],
+    "users": [
+      "U007"
+    ]
+  },
+  "reasoning": [
+    "Buyer U007 (ASONI) raised 2 POs to vendor V10147 within 2 day(s), each below the \u20b91,00,000 approval limit, totalling \u20b91,45,312.44.",
+    "PO 4500000150 on 11 Aug 2025 13:54 for \u20b969,690.66, approved by U010.",
+    "PO 4500001635 on 13 Aug 2025 16:50 for \u20b975,621.78, approved by U011.",
+    "As one order, \u20b91,45,312.44 would have needed an approver with a limit above \u20b91,00,000."
+  ],
+  "attributes": {
+    "limit": 100000.0,
+    "span_days": 2
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500000150",
+        "vendor_id": "V10147",
+        "plant": "P300",
+        "material_group": "RAW",
+        "created_by": "U007",
+        "created_at": "2025-08-11 13:54",
+        "approved_by": "U010",
+        "approved_at": "2025-08-13 10:17",
+        "total_amount": "69,690.66"
+      },
+      {
+        "po_id": "4500001635",
+        "vendor_id": "V10147",
+        "plant": "P200",
+        "material_group": "RAW",
+        "created_by": "U007",
+        "created_at": "2025-08-13 16:50",
+        "approved_by": "U011",
+        "approved_at": "2025-08-13 19:51",
+        "total_amount": "75,621.78"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500000150",
+        "line_no": "1",
+        "material": "Copper wire",
+        "qty": "47.00",
+        "unit_price": "1,482.78",
+        "amount": "69,690.66"
+      },
+      {
+        "po_id": "4500001635",
+        "line_no": "1",
+        "material": "Copper wire",
+        "qty": "51.00",
+        "unit_price": "1,482.78",
+        "amount": "75,621.78"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "e7d01e528bf022c9dd7bc59cb1b062bcd1c2045ce11cac768f5d624ee7a1dc32"
+}

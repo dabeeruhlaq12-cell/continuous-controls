@@ -1,0 +1,116 @@
+{
+  "finding_id": "P2P-01-6d626191",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "2 POs to V10247 totalling \u20b91,63,930 (limit \u20b91,00,000)",
+  "severity": "medium",
+  "risk_score": 3.7376,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 63929.75,
+  "keys": {
+    "purchase_orders": [
+      "4500002401",
+      "4500001102"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10247"
+    ],
+    "users": [
+      "U007"
+    ]
+  },
+  "reasoning": [
+    "Buyer U007 (ASONI) raised 2 POs to vendor V10247 within 5 day(s), each below the \u20b91,00,000 approval limit, totalling \u20b91,63,929.75.",
+    "PO 4500002401 on 25 Jul 2025 17:55 for \u20b970,094.10, approved by U010.",
+    "PO 4500001102 on 31 Jul 2025 16:56 for \u20b993,835.65, approved by U011.",
+    "As one order, \u20b91,63,929.75 would have needed an approver with a limit above \u20b91,00,000."
+  ],
+  "attributes": {
+    "limit": 100000.0,
+    "span_days": 5
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500002401",
+        "vendor_id": "V10247",
+        "plant": "P100",
+        "material_group": "RAW",
+        "created_by": "U007",
+        "created_at": "2025-07-25 17:55",
+        "approved_by": "U010",
+        "approved_at": "2025-07-28 15:54",
+        "total_amount": "70,094.10"
+      },
+      {
+        "po_id": "4500001102",
+        "vendor_id": "V10247",
+        "plant": "P200",
+        "material_group": "RAW",
+        "created_by": "U007",
+        "created_at": "2025-07-31 16:56",
+        "approved_by": "U011",
+        "approved_at": "2025-07-31 17:24",
+        "total_amount": "93,835.65"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500001102",
+        "line_no": "1",
+        "material": "Aluminium ingot",
+        "qty": "83.00",
+        "unit_price": "1,130.55",
+        "amount": "93,835.65"
+      },
+      {
+        "po_id": "4500002401",
+        "line_no": "1",
+        "material": "Aluminium ingot",
+        "qty": "62.00",
+        "unit_price": "1,130.55",
+        "amount": "70,094.10"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "bb16741cd29c7fe74f77dbc5a64e68c5b94279cc843bd91a1b939ca6f5862130"
+}

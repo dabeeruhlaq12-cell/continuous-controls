@@ -1,0 +1,132 @@
+{
+  "finding_id": "P2P-01-fee81b82",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "2 POs to V10154 totalling \u20b91,95,563 (limit \u20b91,00,000)",
+  "severity": "high",
+  "risk_score": 6.0705,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 95563.0,
+  "keys": {
+    "purchase_orders": [
+      "4500001290",
+      "4500001670"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10154"
+    ],
+    "users": [
+      "U002"
+    ]
+  },
+  "reasoning": [
+    "Buyer U002 (PREDDY) raised 2 POs to vendor V10154 within 6 day(s), each below the \u20b91,00,000 approval limit, totalling \u20b91,95,563.00.",
+    "PO 4500001290 on 25 Apr 2025 10:38 for \u20b997,990.86, approved by U011.",
+    "PO 4500001670 on 01 May 2025 12:20 for \u20b997,572.14, approved by U010.",
+    "As one order, \u20b91,95,563.00 would have needed an approver with a limit above \u20b91,00,000."
+  ],
+  "attributes": {
+    "limit": 100000.0,
+    "span_days": 6
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500001290",
+        "vendor_id": "V10154",
+        "plant": "P200",
+        "material_group": "PACK",
+        "created_by": "U002",
+        "created_at": "2025-04-25 10:38",
+        "approved_by": "U011",
+        "approved_at": "2025-04-25 15:13",
+        "total_amount": "97,990.86"
+      },
+      {
+        "po_id": "4500001670",
+        "vendor_id": "V10154",
+        "plant": "P100",
+        "material_group": "PACK",
+        "created_by": "U002",
+        "created_at": "2025-05-01 12:20",
+        "approved_by": "U010",
+        "approved_at": "2025-05-01 13:39",
+        "total_amount": "97,572.14"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500001290",
+        "line_no": "1",
+        "material": "Pallet",
+        "qty": "677.00",
+        "unit_price": "8.78",
+        "amount": "5,944.06"
+      },
+      {
+        "po_id": "4500001290",
+        "line_no": "2",
+        "material": "Label roll",
+        "qty": "1,970.00",
+        "unit_price": "33.22",
+        "amount": "65,443.40"
+      },
+      {
+        "po_id": "4500001290",
+        "line_no": "3",
+        "material": "Pallet",
+        "qty": "3,030.00",
+        "unit_price": "8.78",
+        "amount": "26,603.40"
+      },
+      {
+        "po_id": "4500001670",
+        "line_no": "1",
+        "material": "Pallet",
+        "qty": "11,113.00",
+        "unit_price": "8.78",
+        "amount": "97,572.14"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "f730b598eacea593338069d09ae1fcc140ef79bea5dca4f4d42978dfb0be31d4"
+}

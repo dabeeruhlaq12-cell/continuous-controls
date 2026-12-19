@@ -1,0 +1,141 @@
+{
+  "finding_id": "AP-02-728169e7",
+  "control_id": "AP-02",
+  "control": "Near-duplicate payments",
+  "title": "Possible duplicate: SEL/156/25-26 / SEL/I56/25-26",
+  "severity": "high",
+  "risk_score": 6.1804,
+  "anomaly_percentile": 0.9874,
+  "amount_at_risk_inr": 43827.89,
+  "keys": {
+    "payments": [
+      "2000000318",
+      "2000003163"
+    ],
+    "invoices": [
+      "5100000357",
+      "5100003582"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10257"
+    ]
+  },
+  "reasoning": [
+    "Invoice 5100000357 (Sahyadri Electricals LLP, no. SEL/156/25-26, \u20b943,827.89, dated 03 Jul 2025) and invoice 5100003582 (Sahyadri Electricals LLP, no. SEL/I56/25-26, \u20b943,827.89, dated 06 Jul 2025) were both paid.",
+    "Normalised invoice numbers: 5E11562526 and 5E11562526 (identical).",
+    "Invoice dates are 3 day(s) apart; amounts are identical.",
+    "Only one of the two invoices references a goods receipt; the other has none."
+  ],
+  "attributes": {
+    "similarity": 1.0,
+    "date_gap_days": 3
+  },
+  "evidence": {
+    "invoices": [
+      {
+        "invoice_id": "5100000357",
+        "vendor_id": "V10257",
+        "vendor_invoice_no": "SEL/156/25-26",
+        "invoice_date": "2025-07-03",
+        "po_id": "4500000330",
+        "net_amount": "37,142.28",
+        "gst_amount": "6,685.61",
+        "gross_amount": "43,827.89",
+        "posted_by": "U029",
+        "posted_at": "2025-07-05 17:03",
+        "due_date": "2025-08-17"
+      },
+      {
+        "invoice_id": "5100003582",
+        "vendor_id": "V10257",
+        "vendor_invoice_no": "SEL/I56/25-26",
+        "invoice_date": "2025-07-06",
+        "po_id": "",
+        "net_amount": "37,142.28",
+        "gst_amount": "6,685.61",
+        "gross_amount": "43,827.89",
+        "posted_by": "U027",
+        "posted_at": "2025-07-21 16:43",
+        "due_date": "2025-07-21"
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000000318",
+        "invoice_id": "5100000357",
+        "vendor_id": "V10257",
+        "amount": "43,827.89",
+        "bank_account": "94290624173388",
+        "ifsc": "KKBK0582937",
+        "paid_at": "2025-08-19 15:46",
+        "released_by": "U032"
+      },
+      {
+        "payment_id": "2000003163",
+        "invoice_id": "5100003582",
+        "vendor_id": "V10257",
+        "amount": "43,827.89",
+        "bank_account": "94290624173388",
+        "ifsc": "KKBK0582937",
+        "paid_at": "2025-07-22 15:05",
+        "released_by": "U030"
+      }
+    ],
+    "vendors": [
+      {
+        "vendor_id": "V10257",
+        "name": "Sahyadri Electricals LLP",
+        "gstin": "08AKLCH0762N1ZJ",
+        "pan": "AKLCH0762N",
+        "state_code": "08",
+        "address": "16, Dewas Road, Sanwer Road, Udaipur - 308241",
+        "bank_account": "94290624173388",
+        "ifsc": "KKBK0582937",
+        "payment_terms": "45",
+        "created_by": "U033",
+        "created_at": "2018-04-21 15:15"
+      }
+    ]
+  },
+  "procedure": "Compare paid invoices that go to the same vendor or the same bank account, with gross amounts within the tolerance and invoice dates within the window. Invoice numbers are normalised (financial-year tokens, 0/O and 1/I swaps, separators, leading zeros). A pair is an exception when the normalised numbers are equal, or similar with the same digit run, unless each invoice is backed by its own, different goods receipt.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "invoices": "bf27eb7230429561ffc0b3f694d7d262918b6c23acd00d772635eecc0bd52513",
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "vendors": "49b54ca8f24a1103bbf7d08544ff8b7aa2b0a547539066e771d5a26dec489301"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "14ae759f718a7e9f5b306a526e2b91a3ad22c1e28ea5e01177d7f648551205b7"
+}

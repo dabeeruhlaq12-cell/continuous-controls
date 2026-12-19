@@ -1,0 +1,185 @@
+{
+  "finding_id": "AP-03-5ca5c43d",
+  "control_id": "AP-03",
+  "control": "Three-way match breaks that were paid",
+  "title": "Invoice 5100003594: 1 match break(s)",
+  "severity": "medium",
+  "risk_score": 2.6773,
+  "anomaly_percentile": 0.4473,
+  "amount_at_risk_inr": 3032.47,
+  "keys": {
+    "invoices": [
+      "5100003594"
+    ],
+    "payments": [
+      "2000003175"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10144"
+    ],
+    "users": [
+      "U027"
+    ]
+  },
+  "reasoning": [
+    "Invoice 5100003594 (vendor V10144, PO 4500003207) was paid by 2000003175 on 13 Feb 2026.",
+    "Line 2: invoice price \u20b94,761.04 is 3.3% above the PO price \u20b94,609.87 (tolerance 2%)."
+  ],
+  "attributes": {},
+  "evidence": {
+    "invoices": [
+      {
+        "invoice_id": "5100003594",
+        "vendor_id": "V10144",
+        "vendor_invoice_no": "UPE/495/25-26",
+        "invoice_date": "2026-01-15",
+        "po_id": "4500003207",
+        "net_amount": "2,38,524.08",
+        "gst_amount": "42,934.33",
+        "gross_amount": "2,81,458.41",
+        "posted_by": "U027",
+        "posted_at": "2026-01-16 16:38",
+        "due_date": "2026-02-14"
+      }
+    ],
+    "invoice_lines": [
+      {
+        "invoice_id": "5100003594",
+        "line_no": "1",
+        "po_line_no": "1",
+        "grn_id": "5000005921",
+        "description": "Copper wire",
+        "qty": "45.00",
+        "unit_price": "1,750.96",
+        "amount": "78,793.20"
+      },
+      {
+        "invoice_id": "5100003594",
+        "line_no": "2",
+        "po_line_no": "2",
+        "grn_id": "5000005922",
+        "description": "MS rod",
+        "qty": "17.00",
+        "unit_price": "4,761.04",
+        "amount": "80,937.68"
+      },
+      {
+        "invoice_id": "5100003594",
+        "line_no": "3",
+        "po_line_no": "3",
+        "grn_id": "5000005923",
+        "description": "Copper wire",
+        "qty": "45.00",
+        "unit_price": "1,750.96",
+        "amount": "78,793.20"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500003207",
+        "line_no": "1",
+        "material": "Copper wire",
+        "qty": "45.00",
+        "unit_price": "1,750.96",
+        "amount": "78,793.20"
+      },
+      {
+        "po_id": "4500003207",
+        "line_no": "2",
+        "material": "MS rod",
+        "qty": "17.00",
+        "unit_price": "4,609.87",
+        "amount": "78,367.79"
+      },
+      {
+        "po_id": "4500003207",
+        "line_no": "3",
+        "material": "Copper wire",
+        "qty": "45.00",
+        "unit_price": "1,750.96",
+        "amount": "78,793.20"
+      }
+    ],
+    "goods_receipts": [
+      {
+        "grn_id": "5000005921",
+        "po_id": "4500003207",
+        "line_no": "1",
+        "qty_received": "45.00",
+        "posted_by": "U017",
+        "posted_at": "2026-01-10 17:41"
+      },
+      {
+        "grn_id": "5000005922",
+        "po_id": "4500003207",
+        "line_no": "2",
+        "qty_received": "17.00",
+        "posted_by": "U017",
+        "posted_at": "2026-01-10 17:21"
+      },
+      {
+        "grn_id": "5000005923",
+        "po_id": "4500003207",
+        "line_no": "3",
+        "qty_received": "45.00",
+        "posted_by": "U017",
+        "posted_at": "2026-01-10 12:49"
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000003175",
+        "invoice_id": "5100003594",
+        "vendor_id": "V10144",
+        "amount": "2,81,458.41",
+        "bank_account": "58769013922491",
+        "ifsc": "ICIC0065972",
+        "paid_at": "2026-02-13 17:09",
+        "released_by": "U030"
+      }
+    ]
+  },
+  "procedure": "For every paid invoice line that references a PO line: compare the cumulative quantity billed with the quantity received on goods receipts posted before the payment, and the invoice unit price with the PO price plus the price tolerance. A line with no receipt at all, excess quantity or excess price is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "goods_receipts": "b3e7b7af83a4c39e44e1cb2966b4a9be96a80b144ea7164f5b428922f06f6463",
+      "invoice_lines": "eb0e65ef048e7ce81631a3af481d69faf3175c3a448e35cd3947c03486459f13",
+      "invoices": "bf27eb7230429561ffc0b3f694d7d262918b6c23acd00d772635eecc0bd52513",
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "e15141c97cd618466a761d646a158b5f96ef0688338f092ee5a8914a2299516b"
+}

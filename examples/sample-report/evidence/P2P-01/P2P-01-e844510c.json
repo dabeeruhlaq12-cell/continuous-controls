@@ -1,0 +1,124 @@
+{
+  "finding_id": "P2P-01-e844510c",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "2 POs to V10226 totalling \u20b91,53,070 (limit \u20b91,00,000)",
+  "severity": "medium",
+  "risk_score": 3.5996,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 53070.04,
+  "keys": {
+    "purchase_orders": [
+      "4500003142",
+      "4500002156"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10226"
+    ],
+    "users": [
+      "U006"
+    ]
+  },
+  "reasoning": [
+    "Buyer U006 (UBHATT) raised 2 POs to vendor V10226 within 2 day(s), each below the \u20b91,00,000 approval limit, totalling \u20b91,53,070.04.",
+    "PO 4500003142 on 10 Sep 2025 17:31 for \u20b981,037.08, approved by U010.",
+    "PO 4500002156 on 13 Sep 2025 13:48 for \u20b972,032.96, approved by U010.",
+    "As one order, \u20b91,53,070.04 would have needed an approver with a limit above \u20b91,00,000."
+  ],
+  "attributes": {
+    "limit": 100000.0,
+    "span_days": 2
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500003142",
+        "vendor_id": "V10226",
+        "plant": "P200",
+        "material_group": "LOG",
+        "created_by": "U006",
+        "created_at": "2025-09-10 17:31",
+        "approved_by": "U010",
+        "approved_at": "2025-09-10 19:24",
+        "total_amount": "81,037.08"
+      },
+      {
+        "po_id": "4500002156",
+        "vendor_id": "V10226",
+        "plant": "P200",
+        "material_group": "LOG",
+        "created_by": "U006",
+        "created_at": "2025-09-13 13:48",
+        "approved_by": "U010",
+        "approved_at": "2025-09-13 15:35",
+        "total_amount": "72,032.96"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500002156",
+        "line_no": "1",
+        "material": "Freight - part load",
+        "qty": "12.00",
+        "unit_price": "2,251.03",
+        "amount": "27,012.36"
+      },
+      {
+        "po_id": "4500002156",
+        "line_no": "2",
+        "material": "Freight - part load",
+        "qty": "20.00",
+        "unit_price": "2,251.03",
+        "amount": "45,020.60"
+      },
+      {
+        "po_id": "4500003142",
+        "line_no": "1",
+        "material": "Freight - part load",
+        "qty": "36.00",
+        "unit_price": "2,251.03",
+        "amount": "81,037.08"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "17572b27875da9fc346f4d1ff9f731c61f3ec1281a77128680f573e5bae48f4f"
+}

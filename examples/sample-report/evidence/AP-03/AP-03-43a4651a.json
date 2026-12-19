@@ -1,0 +1,133 @@
+{
+  "finding_id": "AP-03-43a4651a",
+  "control_id": "AP-03",
+  "control": "Three-way match breaks that were paid",
+  "title": "Invoice 5100003591: 1 match break(s)",
+  "severity": "medium",
+  "risk_score": 4.7854,
+  "anomaly_percentile": 0.8345,
+  "amount_at_risk_inr": 84504.76,
+  "keys": {
+    "invoices": [
+      "5100003591"
+    ],
+    "payments": [
+      "2000003172"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10263"
+    ],
+    "users": [
+      "U026"
+    ]
+  },
+  "reasoning": [
+    "Invoice 5100003591 (vendor V10263, PO 4500003204) was paid by 2000003172 on 26 Sep 2025.",
+    "Line 1: 126 units billed in total against PO line 4500003204/1 but only 84 received before payment."
+  ],
+  "attributes": {},
+  "evidence": {
+    "invoices": [
+      {
+        "invoice_id": "5100003591",
+        "vendor_id": "V10263",
+        "vendor_invoice_no": "OPC-205",
+        "invoice_date": "2025-09-04",
+        "po_id": "4500003204",
+        "net_amount": "2,14,842.60",
+        "gst_amount": "38,671.67",
+        "gross_amount": "2,53,514.27",
+        "posted_by": "U026",
+        "posted_at": "2025-09-05 14:51",
+        "due_date": "2025-10-04"
+      }
+    ],
+    "invoice_lines": [
+      {
+        "invoice_id": "5100003591",
+        "line_no": "1",
+        "po_line_no": "1",
+        "grn_id": "5000005918",
+        "description": "PP granules",
+        "qty": "126.00",
+        "unit_price": "1,705.10",
+        "amount": "2,14,842.60"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500003204",
+        "line_no": "1",
+        "material": "PP granules",
+        "qty": "126.00",
+        "unit_price": "1,705.10",
+        "amount": "2,14,842.60"
+      }
+    ],
+    "goods_receipts": [
+      {
+        "grn_id": "5000005918",
+        "po_id": "4500003204",
+        "line_no": "1",
+        "qty_received": "84.00",
+        "posted_by": "U021",
+        "posted_at": "2025-08-29 09:37"
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000003172",
+        "invoice_id": "5100003591",
+        "vendor_id": "V10263",
+        "amount": "2,53,514.27",
+        "bank_account": "4364971097481",
+        "ifsc": "SBIN0647049",
+        "paid_at": "2025-09-26 16:00",
+        "released_by": "U032"
+      }
+    ]
+  },
+  "procedure": "For every paid invoice line that references a PO line: compare the cumulative quantity billed with the quantity received on goods receipts posted before the payment, and the invoice unit price with the PO price plus the price tolerance. A line with no receipt at all, excess quantity or excess price is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "goods_receipts": "b3e7b7af83a4c39e44e1cb2966b4a9be96a80b144ea7164f5b428922f06f6463",
+      "invoice_lines": "eb0e65ef048e7ce81631a3af481d69faf3175c3a448e35cd3947c03486459f13",
+      "invoices": "bf27eb7230429561ffc0b3f694d7d262918b6c23acd00d772635eecc0bd52513",
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "558fd453131ae9ef9dff16becea1c203d409a9366589cc359f9d54d736966850"
+}

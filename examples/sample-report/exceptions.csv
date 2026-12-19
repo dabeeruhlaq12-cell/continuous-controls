@@ -1,0 +1,118 @@
+rank,finding_id,control_id,severity,risk_score,amount_at_risk,title,records
+1,GL-01-ae68c12b,GL-01,high,11.199,2500000.0,"Round-sum journal JE0002371 for ₹25,00,000",journal_entries:JE0002371
+2,GL-01-d3c677db,GL-01,high,10.0121,1000000.0,"Round-sum journal JE0002370 for ₹10,00,000",journal_entries:JE0002370
+3,VM-01-db9dfdcf,VM-01,high,9.8671,893693.14,Kshipra Chemicals & Co: paid to a new bank account 1 day(s) after it was changed,"payments:2000003216; vendor_changes:CH000066,CH000068"
+4,GL-01-c3dea218,GL-01,high,9.5534,700000.0,"Round-sum journal JE0002372 for ₹7,00,000",journal_entries:JE0002372
+5,VM-01-ea37e6b4,VM-01,high,9.3939,618311.96,Jai Alloys LLP: paid to a new bank account 6 day(s) after it was changed,"payments:2000003217; vendor_changes:CH000070,CH000072"
+6,VM-01-f1ad0373,VM-01,high,9.3239,585299.56,Vindhya Bearings Ltd: paid to a new bank account 2 day(s) after it was changed,"payments:2000003215; vendor_changes:CH000062,CH000064"
+7,VM-01-d0cc6566,VM-01,high,9.1597,515817.91,Narmada Polymers Ltd: paid to a new bank account 9 day(s) after it was changed,"payments:2000003218; vendor_changes:CH000074,CH000076"
+8,SOD-02-0369cdf6,SOD-02,high,8.7719,380246.82,U032 changed vendor V10115 then released its payment,payments:2000003210; vendor_changes:CH000060
+9,AP-03-cf43d3e0,AP-03,high,8.748,451818.22,Invoice 5100003590: 1 match break(s),invoices:5100003590; payments:2000003171
+10,SOD-02-bbe48eb4,SOD-02,high,8.7237,368145.1,U030 changed vendor V10153 then released its payment,payments:2000003211; vendor_changes:CH000061
+11,AP-01-45da6c32,AP-01,high,8.7075,364889.22,Malwa Steel & Co: invoice TI000843 paid 2 times,"invoices:5100003577,5100001808; payments:2000003158,2000001585"
+12,AP-03-a7e717da,AP-03,high,8.3584,376269.86,Invoice 5100003589: 1 match break(s),invoices:5100003589; payments:2000003170
+13,GL-01-7d749547,GL-01,high,8.2432,250000.0,"Round-sum journal JE0002373 for ₹2,50,000",journal_entries:JE0002373
+14,VM-02-3051754b,VM-02,high,8.153,512010.76,New Solutions: ghost or duplicate vendor indicators (score 5.00),vendors:V10333
+15,AP-01-fc003d05,AP-01,high,8.1163,226903.82,Annapurna Transport & Co: invoice ATC-727 paid 2 times,"invoices:5100003579,5100003188; payments:2000003160,2000002799"
+16,AP-02-0a797b88,AP-02,high,8.0394,215232.0,Possible duplicate: SEC/2025-26/04 / SEC/2025/26/04,"invoices:5100003525,5100003580; payments:2000003106,2000003161"
+17,AP-01-489afbc2,AP-01,high,7.9243,196726.08,New Facility Services Industries: invoice GST/00571 paid 2 times,"invoices:5100003575,5100002043; payments:2000003156,2000001780"
+18,GL-01-7f3c3989,GL-01,high,7.7637,170000.0,"Round-sum journal JE0002374 for ₹1,70,000",journal_entries:JE0002374
+19,SOD-02-04b95b18,SOD-02,high,7.688,160695.18,U027 paid invoice they posted (5100003632),payments:2000003209
+20,VM-02-41e18b6c,VM-02,high,7.6208,336936.63,Bharat Infra Services: ghost or duplicate vendor indicators (score 4.50),vendors:V10332
+21,AP-01-7a2f3605,AP-01,high,7.601,150000.0,Anil Deshmukh: invoice RENT/OCT-25 paid 2 times,"invoices:5100003492,5100003578; payments:2000003073,2000003159"
+22,AP-01-d54f97e5,AP-01,high,7.4793,139650.0,Malwa Caterers: invoice CNT0005 paid 2 times,"invoices:5100003562,5100003574; payments:2000003143,2000003155"
+23,VM-02-661c2728,VM-02,high,7.4697,298966.64,Satpura Technical Services: ghost or duplicate vendor indicators (score 5.00),vendors:V10334
+24,AP-02-055d3c6c,AP-02,high,7.409,128469.72,Possible duplicate: INV-0110 / INV-O110,"invoices:5100002041,5100003583; payments:2000001778,2000003164"
+25,VM-02-f654d3e3,VM-02,high,7.3902,280675.16,Unique Infra Services: ghost or duplicate vendor indicators (score 3.00),vendors:V10335
+26,P2P-02-eb9f8b53,P2P-02,high,7.3814,278717.16,"PO 4500003235 (₹3,78,717) approved by U011",purchase_orders:4500003235
+27,P2P-02-2af6a321,P2P-02,high,7.3783,278032.76,"PO 4500003233 (₹3,78,033) approved by U010",purchase_orders:4500003233
+28,AP-03-6437cf62,AP-03,high,7.3408,130542.3,Invoice 5100003588: 1 match break(s),invoices:5100003588; payments:2000003169
+29,AP-03-93fa7e2c,AP-03,high,7.2892,122682.91,Invoice 5100003592: 1 match break(s),invoices:5100003592; payments:2000003173
+30,VM-02-b722a915,VM-02,high,7.2772,256523.35,Rewa Infra Services: ghost or duplicate vendor indicators (score 3.00),vendors:V10336
+31,GL-02-3c5be751,GL-02,high,7.0486,94170.23,Journal JE0002380 posted Wed 17 Sep 23:03,journal_entries:JE0002380
+32,AP-01-183800d4,AP-01,high,6.9819,90270.0,Avanti Facility Services: invoice HK-002 paid 2 times,"invoices:5100003535,5100003576; payments:2000003116,2000003157"
+33,P2P-01-552dcc06,P2P-01,high,6.9298,194138.0,"3 POs to V10253 totalling ₹2,94,138 (limit ₹1,00,000)","purchase_orders:4500003212,4500003213,4500003214"
+34,SOD-02-fb2a6b4a,SOD-02,high,6.8912,82622.04,U025 paid invoice they posted (5100003631),payments:2000003208
+35,GL-02-be17c502,GL-02,high,6.7835,74941.08,Journal JE0002376 posted Sun 13 Jul 01:30,journal_entries:JE0002376
+36,GL-02-64f936c1,GL-02,high,6.7393,72081.69,Journal JE0002378 posted Wed 05 Nov 14:41,journal_entries:JE0002378
+37,VM-02-ce341578,VM-02,high,6.7165,163318.55,Sahyadri Solutions: ghost or duplicate vendor indicators (score 4.50),vendors:V10331
+38,VM-01-88de9352,VM-01,medium,6.716,713118.16,Malwa Roadlines Ltd: paid to a new bank account 8 day(s) after it was changed,payments:2000003220; vendor_changes:CH000080
+39,P2P-02-e61296b4,P2P-02,high,6.5904,147323.1,"PO 4500003234 (₹2,47,323) approved by U010",purchase_orders:4500003234
+40,VM-01-0d94ea6b,VM-01,medium,6.5668,597265.33,Jai Coatings LLP: paid to a new bank account 4 day(s) after it was changed,payments:2000003219; vendor_changes:CH000078
+41,GL-01-294ad8d0,GL-01,medium,6.4033,500000.0,"Round-sum journal JE0002337 for ₹5,00,000",journal_entries:JE0002337
+42,GL-01-82fbd88b,GL-01,medium,6.3867,500000.0,"Round-sum journal JE0002343 for ₹5,00,000",journal_entries:JE0002343
+43,GL-02-de4ac4d6,GL-02,high,6.2941,48415.26,Journal JE0002381 posted Thu 17 Jul 21:44,journal_entries:JE0002381
+44,AP-02-3e2e7cbf,AP-02,high,6.2814,48734.0,Possible duplicate: AMC/AUG-25 / AMC/AUG/25,"invoices:5100003550,5100003581; payments:2000003131,2000003162"
+45,AP-02-cfc959c2,AP-02,high,6.2741,47568.61,Possible duplicate: INV-0427 / INV/0427,"invoices:5100002432,5100003586; payments:2000002127,2000003167"
+46,GL-02-84f72611,GL-02,high,6.2357,45747.82,Journal JE0002379 posted Mon 20 Oct 14:48,journal_entries:JE0002379
+47,P2P-01-a5f980a8,P2P-01,medium,6.2357,1301821.84,"4 POs to V10260 totalling ₹18,01,822 (limit ₹5,00,000)","purchase_orders:4500003215,4500003216,4500003217,4500000276"
+48,AP-02-728169e7,AP-02,high,6.1804,43827.89,Possible duplicate: SEL/156/25-26 / SEL/I56/25-26,"invoices:5100000357,5100003582; payments:2000000318,2000003163"
+49,P2P-01-fee81b82,P2P-01,high,6.0705,95563.0,"2 POs to V10154 totalling ₹1,95,563 (limit ₹1,00,000)","purchase_orders:4500001290,4500001670"
+50,P2P-02-e1549094,P2P-02,high,6.0512,94011.76,"PO 4500003238 (₹94,012) approved by U007",purchase_orders:4500003238
+51,SOD-02-e1549094,SOD-02,high,6.0512,94011.76,U007 approved own PO 4500003238,purchase_orders:4500003238
+52,GL-02-25ee44b2,GL-02,high,5.9737,35531.42,Journal JE0002377 posted Sun 08 Jun 02:33,journal_entries:JE0002377
+53,GL-01-9b38930f,GL-01,medium,5.9573,300000.0,"Round-sum journal JE0002344 for ₹3,00,000",journal_entries:JE0002344
+54,GL-01-f26a54c0,GL-01,medium,5.8172,250000.0,"Round-sum journal JE0002338 for ₹2,50,000",journal_entries:JE0002338
+55,AP-02-0bef7ab4,AP-02,high,5.6912,26837.88,Possible duplicate: VFS/306/25-26 / VFS/306/25/26,"invoices:5100002797,5100003587; payments:2000002450,2000003168"
+56,P2P-02-f808bb3a,P2P-02,high,5.672,67741.08,"PO 4500003239 (₹67,741) approved by U003",purchase_orders:4500003239
+57,SOD-02-f808bb3a,SOD-02,high,5.672,67741.08,U003 approved own PO 4500003239,purchase_orders:4500003239
+58,P2P-01-387ceac1,P2P-01,medium,5.5371,576865.3,"3 POs to V10320 totalling ₹10,76,865 (limit ₹5,00,000)","purchase_orders:4500003220,4500003222,4500003221"
+59,GL-01-8c41cab1,GL-01,medium,5.3909,150000.0,"Round-sum journal JE0002342 for ₹1,50,000",journal_entries:JE0002342
+60,GL-01-fb672d7d,GL-01,medium,5.3832,150000.0,"Round-sum journal JE0002339 for ₹1,50,000",journal_entries:JE0002339
+61,VM-02-a6fa8cd2,VM-02,high,5.2806,47568.61,National Steel LLP (Unit 2): ghost or duplicate vendor indicators (score 4.00),vendors:V10329
+62,P2P-01-ff9e149d,P2P-01,medium,5.2038,389835.25,"3 POs to V10250 totalling ₹8,89,835 (limit ₹5,00,000)","purchase_orders:4500003226,4500003227,4500003228"
+63,P2P-01-94f17e31,P2P-01,medium,5.0703,332881.1,"2 POs to V10226 totalling ₹8,32,881 (limit ₹5,00,000)","purchase_orders:4500001120,4500001467"
+64,GL-01-ae73275a,GL-01,medium,5.0679,100000.0,"Round-sum journal JE0002340 for ₹1,00,000",journal_entries:JE0002340
+65,GL-01-3baf19c8,GL-01,medium,5.059,100000.0,"Round-sum journal JE0002341 for ₹1,00,000",journal_entries:JE0002341
+66,AP-03-ee6e9c78,AP-03,medium,4.9536,95110.43,Invoice 5100003593: 1 match break(s),invoices:5100003593; payments:2000003174
+67,P2P-01-a20cc1c8,P2P-01,medium,4.787,237466.92,"2 POs to V10083 totalling ₹7,37,467 (limit ₹5,00,000)","purchase_orders:4500001797,4500002543"
+68,AP-03-43a4651a,AP-03,medium,4.7854,84504.76,Invoice 5100003591: 1 match break(s),invoices:5100003591; payments:2000003172
+69,VM-01-d6619a75,VM-01,medium,4.7833,70417.3,New Hardware Pvt Ltd: paid to a new bank account 7 day(s) after it was changed,payments:2000002186; vendor_changes:CH000029
+70,P2P-01-748fcf00,P2P-01,medium,4.7736,233665.92,"2 POs to V10318 totalling ₹7,33,666 (limit ₹5,00,000)","purchase_orders:4500000385,4500000929"
+71,VM-02-1b4ccb0b,VM-02,high,4.6989,26837.88,Vindhya Facility Services Industries (Unit 2): ghost or duplicate vendor indicators (score 4.00),vendors:V10330
+72,P2P-02-edcfadb3,P2P-02,high,4.4947,21495.57,"PO 4500003236 (₹5,21,496) approved by U013",purchase_orders:4500003236
+73,P2P-01-0bce5016,P2P-01,medium,4.3441,138609.18,"3 POs to V10226 totalling ₹2,38,609 (limit ₹1,00,000)","purchase_orders:4500002461,4500001457,4500000943"
+74,P2P-01-1ffa0829,P2P-01,medium,4.2863,129036.27,"3 POs to V10196 totalling ₹2,29,036 (limit ₹1,00,000)","purchase_orders:4500003218,4500003219,4500000907"
+75,P2P-01-40830f05,P2P-01,medium,4.1789,112874.02,"2 POs to V10154 totalling ₹6,12,874 (limit ₹5,00,000)","purchase_orders:4500001374,4500001867"
+76,P2P-02-b5ed693e,P2P-02,high,4.1661,14473.75,"PO 4500003237 (₹5,14,474) approved by U013",purchase_orders:4500003237
+77,P2P-01-f291a0cf,P2P-01,medium,4.1395,107419.5,"2 POs to V10042 totalling ₹6,07,420 (limit ₹5,00,000)","purchase_orders:4500002237,4500001522"
+78,P2P-01-589767d9,P2P-01,medium,4.0855,100341.67,"3 POs to V10226 totalling ₹2,00,342 (limit ₹1,00,000)","purchase_orders:4500001642,4500001795,4500001864"
+79,P2P-01-500ef26b,P2P-01,medium,3.9102,80175.76,"3 POs to V10286 totalling ₹1,80,176 (limit ₹1,00,000)","purchase_orders:4500003223,4500003224,4500003225"
+80,P2P-01-85eb7017,P2P-01,medium,3.7934,68827.25,"2 POs to V10226 totalling ₹1,68,827 (limit ₹1,00,000)","purchase_orders:4500003185,4500001764"
+81,P2P-01-ec41b596,P2P-01,medium,3.7559,65504.3,"2 POs to V10154 totalling ₹1,65,504 (limit ₹1,00,000)","purchase_orders:4500003082,4500001595"
+82,P2P-01-6d626191,P2P-01,medium,3.7376,63929.75,"2 POs to V10247 totalling ₹1,63,930 (limit ₹1,00,000)","purchase_orders:4500002401,4500001102"
+83,P2P-01-396d1215,P2P-01,medium,3.7156,62074.16,"2 POs to V10226 totalling ₹1,62,074 (limit ₹1,00,000)","purchase_orders:4500001452,4500001908"
+84,P2P-01-d34bf19f,P2P-01,medium,3.6637,57896.96,"2 POs to V10270 totalling ₹1,57,897 (limit ₹1,00,000)","purchase_orders:4500001397,4500001489"
+85,P2P-01-ba1f332c,P2P-01,medium,3.6079,53674.77,"2 POs to V10042 totalling ₹1,53,675 (limit ₹1,00,000)","purchase_orders:4500002898,4500002942"
+86,P2P-01-e844510c,P2P-01,medium,3.5996,53070.04,"2 POs to V10226 totalling ₹1,53,070 (limit ₹1,00,000)","purchase_orders:4500003142,4500002156"
+87,P2P-01-866a2663,P2P-01,medium,3.5457,49269.18,"2 POs to V10062 totalling ₹1,49,269 (limit ₹1,00,000)","purchase_orders:4500002958,4500001603"
+88,P2P-01-64206b7c,P2P-01,medium,3.5319,48339.14,"2 POs to V10248 totalling ₹1,48,339 (limit ₹1,00,000)","purchase_orders:4500001178,4500000065"
+89,P2P-01-cf2ef2cf,P2P-01,medium,3.4856,45312.44,"2 POs to V10147 totalling ₹1,45,312 (limit ₹1,00,000)","purchase_orders:4500000150,4500001635"
+90,P2P-01-daa44b97,P2P-01,medium,3.4345,42150.99,"2 POs to V10002 totalling ₹1,42,151 (limit ₹1,00,000)","purchase_orders:4500001878,4500001733"
+91,P2P-01-46d00e35,P2P-01,medium,3.4044,40371.74,"2 POs to V10004 totalling ₹1,40,372 (limit ₹1,00,000)","purchase_orders:4500000441,4500002435"
+92,VM-01-6b8a3c4d,VM-01,medium,3.3574,5691.47,Om Tools Pvt Ltd: paid to a new bank account 4 day(s) after it was changed,payments:2000000872; vendor_changes:CH000033
+93,P2P-01-6c3f895d,P2P-01,medium,3.3144,35413.48,"2 POs to V10109 totalling ₹1,35,413 (limit ₹1,00,000)","purchase_orders:4500001621,4500000854"
+94,P2P-01-fd74f1f7,P2P-01,medium,3.2114,30335.66,"2 POs to V10218 totalling ₹1,30,336 (limit ₹1,00,000)","purchase_orders:4500002550,4500001934"
+95,AP-03-fa8cd9b5,AP-03,medium,3.2105,3463.47,Invoice 5100003595: 1 match break(s),invoices:5100003595; payments:2000003176
+96,P2P-01-ac7dbf46,P2P-01,medium,3.1538,27747.42,"2 POs to V10262 totalling ₹1,27,747 (limit ₹1,00,000)","purchase_orders:4500002189,4500001149"
+97,AP-03-6b0bea8d,AP-03,medium,3.037,2286.27,Invoice 5100003596: 1 match break(s),invoices:5100003596; payments:2000003177
+98,AC-03-48e97022,AC-03,high,3.0,0.0,Leaver U024 active 11 day(s) after leaving,users:U024
+99,AC-03-4a719aaa,AC-03,high,3.0,0.0,Leaver U035 active 34 day(s) after leaving,users:U035
+100,AC-03-80f16110,AC-03,high,3.0,0.0,Leaver U001 active 1 day(s) after leaving,users:U001
+101,SOD-01-0b749a8c,SOD-01,high,3.0,0.0,APATEL holds 1 conflicting permission pair(s),users:U025
+102,SOD-01-1a8f9607,SOD-01,high,3.0,0.0,ASONI holds 1 conflicting permission pair(s),users:U007
+103,SOD-01-2589f489,SOD-01,high,3.0,0.0,IAGRAWAL holds 1 conflicting permission pair(s),users:U029
+104,SOD-01-5eddccaf,SOD-01,high,3.0,0.0,MMEHTA holds 1 conflicting permission pair(s),users:U027
+105,SOD-01-8d9cd429,SOD-01,high,3.0,0.0,AAGRAWAL holds 1 conflicting permission pair(s),users:U039
+106,SOD-01-90925a3a,SOD-01,high,3.0,0.0,SBHATT holds 1 conflicting permission pair(s),users:U026
+107,SOD-01-aecdf2bc,SOD-01,high,3.0,0.0,SAGRAWAL holds 2 conflicting permission pair(s),users:U030
+108,SOD-01-c6dae09d,SOD-01,high,3.0,0.0,NKHAN holds 2 conflicting permission pair(s),users:U032
+109,SOD-01-cb7cac9c,SOD-01,high,3.0,0.0,ASONI holds 1 conflicting permission pair(s),users:U003
+110,P2P-01-43e8d6f6,P2P-01,medium,2.8923,17934.32,"2 POs to V10214 totalling ₹1,17,934 (limit ₹1,00,000)","purchase_orders:4500002718,4500000209"
+111,P2P-01-83062544,P2P-01,medium,2.7691,14240.66,"2 POs to V10154 totalling ₹1,14,241 (limit ₹1,00,000)","purchase_orders:4500002957,4500000402"
+112,P2P-01-90ce6199,P2P-01,medium,2.7064,12551.5,"2 POs to V10226 totalling ₹1,12,552 (limit ₹1,00,000)","purchase_orders:4500000301,4500001555"
+113,AP-03-5ca5c43d,AP-03,medium,2.6773,3032.47,Invoice 5100003594: 1 match break(s),invoices:5100003594; payments:2000003175
+114,GL-03-3f409c65,GL-03,medium,2.0,0.0,Amounts manual journals posted by U040 deviate from Benford's law,populations:manual_je_poster:U040
+115,GL-03-6d5bc652,GL-03,medium,2.0,0.0,Amounts manual journals posted by U037 deviate from Benford's law,populations:manual_je_poster:U037
+116,SOD-01-581750a7,SOD-01,medium,2.0,0.0,LSONI holds 1 conflicting permission pair(s),users:U018
+117,SOD-01-ce74ebe5,SOD-01,medium,2.0,0.0,RDESHMUKH holds 1 conflicting permission pair(s),users:U028

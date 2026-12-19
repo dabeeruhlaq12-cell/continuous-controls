@@ -1,0 +1,124 @@
+{
+  "finding_id": "AP-01-fc003d05",
+  "control_id": "AP-01",
+  "control": "Exact duplicate payments",
+  "title": "Annapurna Transport & Co: invoice ATC-727 paid 2 times",
+  "severity": "high",
+  "risk_score": 8.1163,
+  "anomaly_percentile": 0.9926,
+  "amount_at_risk_inr": 226903.82,
+  "keys": {
+    "payments": [
+      "2000003160",
+      "2000002799"
+    ],
+    "invoices": [
+      "5100003579",
+      "5100003188"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10226"
+    ],
+    "users": [
+      "U027"
+    ]
+  },
+  "reasoning": [
+    "Vendor V10226 (Annapurna Transport & Co) invoice number ATC-727 for \u20b92,26,903.82 was posted 2 times.",
+    "Invoice document 5100003579 posted 27 Jan 2026 by U027; paid by 2000003160 on 30 Jan 2026 to account 83938721314043.",
+    "Invoice document 5100003188 posted 19 Jan 2026 by U027; paid by 2000002799 on 13 Mar 2026 to account 83938721314043."
+  ],
+  "attributes": {},
+  "evidence": {
+    "invoices": [
+      {
+        "invoice_id": "5100003188",
+        "vendor_id": "V10226",
+        "vendor_invoice_no": "ATC-727",
+        "invoice_date": "2026-01-15",
+        "po_id": "4500002927",
+        "net_amount": "2,02,592.70",
+        "gst_amount": "24,311.12",
+        "gross_amount": "2,26,903.82",
+        "posted_by": "U027",
+        "posted_at": "2026-01-19 17:47",
+        "due_date": "2026-03-16"
+      },
+      {
+        "invoice_id": "5100003579",
+        "vendor_id": "V10226",
+        "vendor_invoice_no": "ATC-727",
+        "invoice_date": "2026-01-15",
+        "po_id": "",
+        "net_amount": "2,02,592.70",
+        "gst_amount": "24,311.12",
+        "gross_amount": "2,26,903.82",
+        "posted_by": "U027",
+        "posted_at": "2026-01-27 10:52",
+        "due_date": "2026-01-27"
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000002799",
+        "invoice_id": "5100003188",
+        "vendor_id": "V10226",
+        "amount": "2,26,903.82",
+        "bank_account": "83938721314043",
+        "ifsc": "SBIN0306763",
+        "paid_at": "2026-03-13 16:49",
+        "released_by": "U030"
+      },
+      {
+        "payment_id": "2000003160",
+        "invoice_id": "5100003579",
+        "vendor_id": "V10226",
+        "amount": "2,26,903.82",
+        "bank_account": "83938721314043",
+        "ifsc": "SBIN0306763",
+        "paid_at": "2026-01-30 17:16",
+        "released_by": "U032"
+      }
+    ]
+  },
+  "procedure": "Among paid invoices, group by vendor, invoice number (case and spaces ignored) and gross amount. Any group with more than one paid invoice is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "invoices": "bf27eb7230429561ffc0b3f694d7d262918b6c23acd00d772635eecc0bd52513",
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "7ecfc59ef2ce9c2f7d06804c28dbed8dbb31572a625c8fd27a105ccff3890d0c"
+}

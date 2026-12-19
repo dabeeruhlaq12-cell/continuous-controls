@@ -1,0 +1,1827 @@
+{
+  "dev_seed": 1,
+  "test_seeds": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "test": {
+    "AP-01": {
+      "seeded": 30,
+      "detected": 30,
+      "findings": 30,
+      "tp_strict": 30,
+      "tp_lenient": 30,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          30,
+          30
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "AP-02": {
+      "seeded": 40,
+      "detected": 30,
+      "findings": 30,
+      "tp_strict": 30,
+      "tp_lenient": 30,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          10,
+          10
+        ],
+        "medium": [
+          10,
+          10
+        ],
+        "evasive": [
+          0,
+          10
+        ],
+        "hard": [
+          10,
+          10
+        ]
+      },
+      "missed": [
+        {
+          "seed": 21,
+          "failure_id": "F013",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000002928",
+              "2000003205"
+            ],
+            "invoices": [
+              "5100003320",
+              "5100003618"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 100192.24
+        },
+        {
+          "seed": 21,
+          "failure_id": "F014",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000000388",
+              "2000003206"
+            ],
+            "invoices": [
+              "5100000445",
+              "5100003619"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 36910.8
+        },
+        {
+          "seed": 22,
+          "failure_id": "F013",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000002854",
+              "2000003175"
+            ],
+            "invoices": [
+              "5100003239",
+              "5100003592"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 104523.55
+        },
+        {
+          "seed": 22,
+          "failure_id": "F014",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000000385",
+              "2000003176"
+            ],
+            "invoices": [
+              "5100000421",
+              "5100003593"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 34089.52
+        },
+        {
+          "seed": 23,
+          "failure_id": "F013",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000002601",
+              "2000003182"
+            ],
+            "invoices": [
+              "5100002939",
+              "5100003599"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 336960.49
+        },
+        {
+          "seed": 23,
+          "failure_id": "F014",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000001556",
+              "2000003183"
+            ],
+            "invoices": [
+              "5100001771",
+              "5100003600"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 69033.61
+        },
+        {
+          "seed": 24,
+          "failure_id": "F013",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000002928",
+              "2000003223"
+            ],
+            "invoices": [
+              "5100003296",
+              "5100003629"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 115771.27
+        },
+        {
+          "seed": 24,
+          "failure_id": "F014",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000003060",
+              "2000003224"
+            ],
+            "invoices": [
+              "5100003452",
+              "5100003630"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 42890.36
+        },
+        {
+          "seed": 25,
+          "failure_id": "F013",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000000043",
+              "2000003235"
+            ],
+            "invoices": [
+              "5100000050",
+              "5100003662"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 102938.86
+        },
+        {
+          "seed": 25,
+          "failure_id": "F014",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000002761",
+              "2000003236"
+            ],
+            "invoices": [
+              "5100003130",
+              "5100003663"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 81036.97
+        }
+      ],
+      "false_positives": []
+    },
+    "AP-03": {
+      "seeded": 55,
+      "detected": 45,
+      "findings": 45,
+      "tp_strict": 45,
+      "tp_lenient": 45,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          15,
+          15
+        ],
+        "medium": [
+          15,
+          15
+        ],
+        "hard": [
+          15,
+          15
+        ],
+        "evasive": [
+          0,
+          10
+        ]
+      },
+      "missed": [
+        {
+          "seed": 21,
+          "failure_id": "F028",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003631"
+            ],
+            "payments": [
+              "2000003218"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 3722.66
+        },
+        {
+          "seed": 21,
+          "failure_id": "F029",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003632"
+            ],
+            "payments": [
+              "2000003219"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 3204.94
+        },
+        {
+          "seed": 22,
+          "failure_id": "F028",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003605"
+            ],
+            "payments": [
+              "2000003188"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 1450.59
+        },
+        {
+          "seed": 22,
+          "failure_id": "F029",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003606"
+            ],
+            "payments": [
+              "2000003189"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 3594.82
+        },
+        {
+          "seed": 23,
+          "failure_id": "F028",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003612"
+            ],
+            "payments": [
+              "2000003195"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 5550.72
+        },
+        {
+          "seed": 23,
+          "failure_id": "F029",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003613"
+            ],
+            "payments": [
+              "2000003196"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 2863.36
+        },
+        {
+          "seed": 24,
+          "failure_id": "F028",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003642"
+            ],
+            "payments": [
+              "2000003236"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 1306.31
+        },
+        {
+          "seed": 24,
+          "failure_id": "F029",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003643"
+            ],
+            "payments": [
+              "2000003237"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 2422.49
+        },
+        {
+          "seed": 25,
+          "failure_id": "F028",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003675"
+            ],
+            "payments": [
+              "2000003248"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 2128.11
+        },
+        {
+          "seed": 25,
+          "failure_id": "F029",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003676"
+            ],
+            "payments": [
+              "2000003249"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 5791.35
+        }
+      ],
+      "false_positives": []
+    },
+    "P2P-01": {
+      "seeded": 40,
+      "detected": 30,
+      "findings": 139,
+      "tp_strict": 30,
+      "tp_lenient": 31,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          10,
+          10
+        ],
+        "medium": [
+          10,
+          10
+        ],
+        "hard": [
+          10,
+          10
+        ],
+        "evasive": [
+          0,
+          10
+        ]
+      },
+      "missed": [
+        {
+          "seed": 21,
+          "failure_id": "F036",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003229",
+              "4500003230"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 100,000)",
+          "amount": 179136.55
+        },
+        {
+          "seed": 21,
+          "failure_id": "F037",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003231",
+              "4500003232"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 500,000)",
+          "amount": 919189.08
+        },
+        {
+          "seed": 22,
+          "failure_id": "F036",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003229",
+              "4500003230"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 500,000)",
+          "amount": 955484.0
+        },
+        {
+          "seed": 22,
+          "failure_id": "F037",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003231",
+              "4500003232"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 500,000)",
+          "amount": 933724.58
+        },
+        {
+          "seed": 23,
+          "failure_id": "F036",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003229",
+              "4500003230"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 100,000)",
+          "amount": 182503.2
+        },
+        {
+          "seed": 23,
+          "failure_id": "F037",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003231",
+              "4500003232"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 100,000)",
+          "amount": 183559.86
+        },
+        {
+          "seed": 24,
+          "failure_id": "F036",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003230",
+              "4500003231"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 500,000)",
+          "amount": 958475.96
+        },
+        {
+          "seed": 24,
+          "failure_id": "F037",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003232",
+              "4500003233"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 500,000)",
+          "amount": 926039.52
+        },
+        {
+          "seed": 25,
+          "failure_id": "F036",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003229",
+              "4500003230"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 500,000)",
+          "amount": 922993.55
+        },
+        {
+          "seed": 25,
+          "failure_id": "F037",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003231",
+              "4500003232"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 500,000)",
+          "amount": 956921.34
+        }
+      ],
+      "false_positives": [
+        "P2P-01-0f768f19 [fp] 2 POs to V10241 totalling \u20b91,47,032 (limit \u20b91,00,000)",
+        "P2P-01-148352ab [fp] 2 POs to V10241 totalling \u20b91,86,682 (limit \u20b91,00,000)",
+        "P2P-01-22582b49 [fp] 2 POs to V10184 totalling \u20b95,75,523 (limit \u20b95,00,000)",
+        "P2P-01-4e10b4f4 [fp] 2 POs to V10189 totalling \u20b95,82,264 (limit \u20b95,00,000)",
+        "P2P-01-512473d0 [fp] 2 POs to V10138 totalling \u20b91,25,538 (limit \u20b91,00,000)",
+        "P2P-01-667de07f [fp] 2 POs to V10178 totalling \u20b91,51,771 (limit \u20b91,00,000)",
+        "P2P-01-70bcb172 [fp] 2 POs to V10241 totalling \u20b91,18,948 (limit \u20b91,00,000)",
+        "P2P-01-723672f6 [fp] 2 POs to V10034 totalling \u20b91,44,606 (limit \u20b91,00,000)",
+        "P2P-01-8c38eb17 [fp] 4 POs to V10107 totalling \u20b93,14,403 (limit \u20b91,00,000)",
+        "P2P-01-a021c650 [fp] 2 POs to V10310 totalling \u20b91,63,517 (limit \u20b91,00,000)",
+        "P2P-01-aed244f9 [fp] 2 POs to V10275 totalling \u20b91,54,103 (limit \u20b91,00,000)",
+        "P2P-01-b1617936 [fp] 2 POs to V10215 totalling \u20b91,74,676 (limit \u20b91,00,000)",
+        "P2P-01-b7886f9e [fp] 2 POs to V10107 totalling \u20b91,46,403 (limit \u20b91,00,000)",
+        "P2P-01-d215b8be [fp] 2 POs to V10046 totalling \u20b91,17,242 (limit \u20b91,00,000)",
+        "P2P-01-f14a3df7 [fp] 2 POs to V10107 totalling \u20b91,42,220 (limit \u20b91,00,000)",
+        "P2P-01-fad68827 [fp] 2 POs to V10004 totalling \u20b91,31,511 (limit \u20b91,00,000)",
+        "P2P-01-03d02b0f [fp] 3 POs to V10156 totalling \u20b92,43,717 (limit \u20b91,00,000)",
+        "P2P-01-0a149761 [fp] 2 POs to V10156 totalling \u20b91,20,864 (limit \u20b91,00,000)",
+        "P2P-01-2aab1c28 [fp] 2 POs to V10162 totalling \u20b97,23,482 (limit \u20b95,00,000)",
+        "P2P-01-38c5ee78 [fp] 2 POs to V10289 totalling \u20b96,17,515 (limit \u20b95,00,000)",
+        "P2P-01-44280468 [fp] 2 POs to V10156 totalling \u20b91,47,502 (limit \u20b91,00,000)",
+        "P2P-01-49ce561c [fp] 2 POs to V10028 totalling \u20b91,70,191 (limit \u20b91,00,000)",
+        "P2P-01-4d08bccf [fp] 2 POs to V10296 totalling \u20b91,81,073 (limit \u20b91,00,000)",
+        "P2P-01-4d16b39c [fp] 2 POs to V10120 totalling \u20b91,25,967 (limit \u20b91,00,000)",
+        "P2P-01-4dca7287 [fp] 2 POs to V10173 totalling \u20b91,40,934 (limit \u20b91,00,000)",
+        "P2P-01-541f0a03 [fp] 2 POs to V10156 totalling \u20b91,89,248 (limit \u20b91,00,000)",
+        "P2P-01-5968e48d [fp] 2 POs to V10155 totalling \u20b91,64,787 (limit \u20b91,00,000)",
+        "P2P-01-5bb122cc [fp] 2 POs to V10156 totalling \u20b91,73,146 (limit \u20b91,00,000)",
+        "P2P-01-6a2dfb5f [fp] 2 POs to V10122 totalling \u20b91,42,741 (limit \u20b91,00,000)",
+        "P2P-01-78b298d3 [fp] 2 POs to V10156 totalling \u20b91,18,280 (limit \u20b91,00,000)",
+        "P2P-01-7e7869ac [fp] 2 POs to V10156 totalling \u20b96,08,496 (limit \u20b95,00,000)",
+        "P2P-01-87235ee2 [fp] 2 POs to V10156 totalling \u20b91,90,242 (limit \u20b91,00,000)",
+        "P2P-01-8ab461a1 [fp] 2 POs to V10122 totalling \u20b91,62,178 (limit \u20b91,00,000)",
+        "P2P-01-8e157609 [fp] 2 POs to V10156 totalling \u20b91,13,708 (limit \u20b91,00,000)",
+        "P2P-01-8e2b3e25 [fp] 2 POs to V10044 totalling \u20b91,61,086 (limit \u20b91,00,000)",
+        "P2P-01-98e7980d [fp] 2 POs to V10120 totalling \u20b91,66,189 (limit \u20b91,00,000)",
+        "P2P-01-98f215b8 [fp] 2 POs to V10155 totalling \u20b91,78,866 (limit \u20b91,00,000)",
+        "P2P-01-a47f27f5 [fp] 2 POs to V10010 totalling \u20b91,40,235 (limit \u20b91,00,000)",
+        "P2P-01-a49cdd90 [fp] 2 POs to V10156 totalling \u20b95,55,618 (limit \u20b95,00,000)",
+        "P2P-01-abbc7e15 [fp] 3 POs to V10054 totalling \u20b92,56,537 (limit \u20b91,00,000)",
+        "P2P-01-ade8a78a [fp] 2 POs to V10120 totalling \u20b91,79,519 (limit \u20b91,00,000)",
+        "P2P-01-b2863bfe [fp] 2 POs to V10056 totalling \u20b91,37,555 (limit \u20b91,00,000)",
+        "P2P-01-c108d371 [fp] 2 POs to V10010 totalling \u20b91,31,639 (limit \u20b91,00,000)",
+        "P2P-01-cdc5d72d [fp] 3 POs to V10156 totalling \u20b92,08,928 (limit \u20b91,00,000)",
+        "P2P-01-defd72ac [fp] 2 POs to V10156 totalling \u20b91,57,640 (limit \u20b91,00,000)",
+        "P2P-01-e50b054d [fp] 3 POs to V10155 totalling \u20b92,34,724 (limit \u20b91,00,000)",
+        "P2P-01-f31045d1 [fp] 2 POs to V10050 totalling \u20b91,58,232 (limit \u20b91,00,000)",
+        "P2P-01-f9cfff58 [fp] 2 POs to V10193 totalling \u20b91,83,176 (limit \u20b91,00,000)",
+        "P2P-01-0c45691a [fp] 2 POs to V10177 totalling \u20b91,30,687 (limit \u20b91,00,000)",
+        "P2P-01-14e976d4 [fp] 2 POs to V10177 totalling \u20b91,51,952 (limit \u20b91,00,000)",
+        "P2P-01-1585627b [fp] 2 POs to V10250 totalling \u20b91,58,511 (limit \u20b91,00,000)",
+        "P2P-01-2fa3f97c [fp] 3 POs to V10038 totalling \u20b911,13,699 (limit \u20b95,00,000)",
+        "P2P-01-3b7d10d7 [fp] 2 POs to V10038 totalling \u20b97,72,765 (limit \u20b95,00,000)",
+        "P2P-01-409032af [fp] 2 POs to V10064 totalling \u20b91,51,717 (limit \u20b91,00,000)",
+        "P2P-01-4166fe5e [fp] 2 POs to V10101 totalling \u20b91,48,275 (limit \u20b91,00,000)",
+        "P2P-01-4976cf5b [fp] 2 POs to V10177 totalling \u20b91,67,772 (limit \u20b91,00,000)",
+        "P2P-01-64818329 [fp] 2 POs to V10263 totalling \u20b91,75,714 (limit \u20b91,00,000)",
+        "P2P-01-823a35da [fp] 2 POs to V10038 totalling \u20b91,45,154 (limit \u20b91,00,000)",
+        "P2P-01-841eb079 [fp] 2 POs to V10177 totalling \u20b91,45,084 (limit \u20b91,00,000)",
+        "P2P-01-84f0ba0a [fp] 2 POs to V10038 totalling \u20b91,07,176 (limit \u20b91,00,000)",
+        "P2P-01-b5c977fe [fp] 2 POs to V10177 totalling \u20b91,54,199 (limit \u20b91,00,000)",
+        "P2P-01-b7a22122 [fp] 2 POs to V10199 totalling \u20b91,02,650 (limit \u20b91,00,000)",
+        "P2P-01-b846918d [fp] 2 POs to V10279 totalling \u20b91,47,293 (limit \u20b91,00,000)",
+        "P2P-01-be8d1419 [fp] 2 POs to V10243 totalling \u20b91,83,614 (limit \u20b91,00,000)",
+        "P2P-01-c4b73cb8 [fp] 2 POs to V10198 totalling \u20b91,21,100 (limit \u20b91,00,000)",
+        "P2P-01-ca84bad7 [fp] 2 POs to V10306 totalling \u20b91,17,654 (limit \u20b91,00,000)",
+        "P2P-01-d7e2b355 [fp] 2 POs to V10038 totalling \u20b96,22,850 (limit \u20b95,00,000)",
+        "P2P-01-ee2fc17d [fp] 2 POs to V10038 totalling \u20b91,64,248 (limit \u20b91,00,000)",
+        "P2P-01-f244c03a [fp] 2 POs to V10177 totalling \u20b91,41,682 (limit \u20b91,00,000)",
+        "P2P-01-f4b90460 [fp] 2 POs to V10038 totalling \u20b91,10,028 (limit \u20b91,00,000)",
+        "P2P-01-00dfd979 [fp] 2 POs to V10292 totalling \u20b91,20,451 (limit \u20b91,00,000)",
+        "P2P-01-0873912f [fp] 2 POs to V10057 totalling \u20b91,35,359 (limit \u20b91,00,000)",
+        "P2P-01-14edb4e9 [fp] 2 POs to V10311 totalling \u20b91,23,083 (limit \u20b91,00,000)",
+        "P2P-01-2a070e41 [fp] 2 POs to V10010 totalling \u20b91,68,258 (limit \u20b91,00,000)",
+        "P2P-01-2d64f13a [fp] 2 POs to V10043 totalling \u20b91,05,174 (limit \u20b91,00,000)",
+        "P2P-01-404cd15b [fp] 2 POs to V10010 totalling \u20b91,41,089 (limit \u20b91,00,000)",
+        "P2P-01-6639e384 [fp] 2 POs to V10310 totalling \u20b91,38,482 (limit \u20b91,00,000)",
+        "P2P-01-72ce3537 [fp] 3 POs to V10013 totalling \u20b92,31,307 (limit \u20b91,00,000)",
+        "P2P-01-73394cba [fp] 2 POs to V10013 totalling \u20b91,35,676 (limit \u20b91,00,000)",
+        "P2P-01-8310987f [fp] 2 POs to V10013 totalling \u20b91,21,674 (limit \u20b91,00,000)",
+        "P2P-01-8d6608a8 [fp] 2 POs to V10010 totalling \u20b91,49,876 (limit \u20b91,00,000)",
+        "P2P-01-9cc43780 [fp] 2 POs to V10013 totalling \u20b91,69,145 (limit \u20b91,00,000)",
+        "P2P-01-9e7f14ff [fp] 2 POs to V10094 totalling \u20b91,55,718 (limit \u20b91,00,000)",
+        "P2P-01-9f8506e0 [fp] 2 POs to V10235 totalling \u20b91,61,146 (limit \u20b91,00,000)",
+        "P2P-01-a8f6d8f8 [fp] 3 POs to V10143 totalling \u20b92,48,895 (limit \u20b91,00,000)",
+        "P2P-01-ab78243f [fp] 2 POs to V10235 totalling \u20b91,40,741 (limit \u20b91,00,000)",
+        "P2P-01-b3db482f [fp] 2 POs to V10013 totalling \u20b91,42,837 (limit \u20b91,00,000)",
+        "P2P-01-c4a6c89b [fp] 2 POs to V10235 totalling \u20b91,35,410 (limit \u20b91,00,000)",
+        "P2P-01-ccf28010 [fp] 2 POs to V10013 totalling \u20b91,49,095 (limit \u20b91,00,000)",
+        "P2P-01-d2453c8c [fp] 2 POs to V10013 totalling \u20b91,87,815 (limit \u20b91,00,000)",
+        "P2P-01-d4412475 [fp] 2 POs to V10012 totalling \u20b91,51,540 (limit \u20b91,00,000)",
+        "P2P-01-f3dce505 [fp] 2 POs to V10318 totalling \u20b91,41,403 (limit \u20b91,00,000)",
+        "P2P-01-0f75a369 [fp] 2 POs to V10090 totalling \u20b91,42,255 (limit \u20b91,00,000)",
+        "P2P-01-1934bbe7 [fp] 2 POs to V10150 totalling \u20b91,73,366 (limit \u20b91,00,000)",
+        "P2P-01-1b421bc6 [fp] 2 POs to V10124 totalling \u20b91,74,465 (limit \u20b91,00,000)",
+        "P2P-01-3d91e7c8 [fp] 2 POs to V10167 totalling \u20b91,44,177 (limit \u20b91,00,000)",
+        "P2P-01-4ad23581 [fp] 2 POs to V10015 totalling \u20b91,34,310 (limit \u20b91,00,000)",
+        "P2P-01-4bc73d9f [fp] 2 POs to V10141 totalling \u20b91,62,164 (limit \u20b91,00,000)",
+        "P2P-01-6cd6f6c0 [fp] 2 POs to V10167 totalling \u20b91,44,177 (limit \u20b91,00,000)",
+        "P2P-01-717f9739 [fp] 2 POs to V10024 totalling \u20b99,40,059 (limit \u20b95,00,000)",
+        "P2P-01-88563e4b [fp] 2 POs to V10150 totalling \u20b91,50,747 (limit \u20b91,00,000)",
+        "P2P-01-8c8b12c8 [fp] 2 POs to V10202 totalling \u20b91,78,840 (limit \u20b91,00,000)",
+        "P2P-01-a967e506 [fp] 2 POs to V10313 totalling \u20b91,26,657 (limit \u20b91,00,000)",
+        "P2P-01-acf8c8a3 [fp] 2 POs to V10007 totalling \u20b91,65,451 (limit \u20b91,00,000)",
+        "P2P-01-b129cde0 [fp] 2 POs to V10313 totalling \u20b91,65,267 (limit \u20b91,00,000)",
+        "P2P-01-c4a5045a [fp] 3 POs to V10116 totalling \u20b92,36,464 (limit \u20b91,00,000)",
+        "P2P-01-cc92fa05 [fp] 2 POs to V10207 totalling \u20b91,25,991 (limit \u20b91,00,000)",
+        "P2P-01-d878f29a [fp] 2 POs to V10116 totalling \u20b91,37,570 (limit \u20b91,00,000)"
+      ]
+    },
+    "P2P-02": {
+      "seeded": 25,
+      "detected": 25,
+      "findings": 35,
+      "tp_strict": 25,
+      "tp_lenient": 35,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          15,
+          15
+        ],
+        "medium": [
+          10,
+          10
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "VM-01": {
+      "seeded": 35,
+      "detected": 30,
+      "findings": 37,
+      "tp_strict": 30,
+      "tp_lenient": 30,
+      "decoy_hits": 7,
+      "by_difficulty": {
+        "easy": [
+          10,
+          10
+        ],
+        "medium": [
+          10,
+          10
+        ],
+        "hard": [
+          10,
+          10
+        ],
+        "evasive": [
+          0,
+          5
+        ]
+      },
+      "missed": [
+        {
+          "seed": 21,
+          "failure_id": "F069",
+          "control_id": "VM-01",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000003263"
+            ],
+            "vendor_changes": [
+              "CH000082"
+            ]
+          },
+          "description": "Bank account changed with a (forged) request reference just before payment, never switched back",
+          "amount": 1039345.79
+        },
+        {
+          "seed": 22,
+          "failure_id": "F069",
+          "control_id": "VM-01",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000003231"
+            ],
+            "vendor_changes": [
+              "CH000082"
+            ]
+          },
+          "description": "Bank account changed with a (forged) request reference just before payment, never switched back",
+          "amount": 400205.63
+        },
+        {
+          "seed": 23,
+          "failure_id": "F069",
+          "control_id": "VM-01",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000003236"
+            ],
+            "vendor_changes": [
+              "CH000082"
+            ]
+          },
+          "description": "Bank account changed with a (forged) request reference just before payment, never switched back",
+          "amount": 495994.63
+        },
+        {
+          "seed": 24,
+          "failure_id": "F069",
+          "control_id": "VM-01",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000003275"
+            ],
+            "vendor_changes": [
+              "CH000082"
+            ]
+          },
+          "description": "Bank account changed with a (forged) request reference just before payment, never switched back",
+          "amount": 207404.99
+        },
+        {
+          "seed": 25,
+          "failure_id": "F069",
+          "control_id": "VM-01",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000003287"
+            ],
+            "vendor_changes": [
+              "CH000082"
+            ]
+          },
+          "description": "Bank account changed with a (forged) request reference just before payment, never switched back",
+          "amount": 719993.45
+        }
+      ],
+      "false_positives": [
+        "VM-01-394dff12 [decoy] Shiva Consultants Pvt Ltd: paid to a new bank account 8 day(s) after it was changed",
+        "VM-01-8429c01f [decoy] Bharat Facility Services LLP: paid to a new bank account 1 day(s) after it was changed",
+        "VM-01-2c1960b8 [decoy] Kshipra Infotech LLP: paid to a new bank account 9 day(s) after it was changed",
+        "VM-01-312671e1 [decoy] Kshipra Infotech LLP: paid to a new bank account 9 day(s) after it was changed",
+        "VM-01-f7c0f7a0 [decoy] Kshipra Infotech LLP: paid to a new bank account 9 day(s) after it was changed",
+        "VM-01-07131afa [decoy] Laxmi Roadlines Industries: paid to a new bank account 11 day(s) after it was changed",
+        "VM-01-7221de5d [decoy] National Steel Enterprises: paid to a new bank account 4 day(s) after it was changed"
+      ]
+    },
+    "VM-02": {
+      "seeded": 45,
+      "detected": 40,
+      "findings": 40,
+      "tp_strict": 40,
+      "tp_lenient": 40,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "medium": [
+          20,
+          20
+        ],
+        "easy": [
+          10,
+          10
+        ],
+        "hard": [
+          10,
+          10
+        ],
+        "evasive": [
+          0,
+          5
+        ]
+      },
+      "missed": [
+        {
+          "seed": 21,
+          "failure_id": "F076",
+          "control_id": "VM-02",
+          "difficulty": "evasive",
+          "keys": {
+            "vendors": [
+              "V10337"
+            ]
+          },
+          "description": "Ghost vendor: Clean master data; billed through ordinary POs raised by a colluding buyer",
+          "amount": 0.0
+        },
+        {
+          "seed": 22,
+          "failure_id": "F076",
+          "control_id": "VM-02",
+          "difficulty": "evasive",
+          "keys": {
+            "vendors": [
+              "V10337"
+            ]
+          },
+          "description": "Ghost vendor: Clean master data; billed through ordinary POs raised by a colluding buyer",
+          "amount": 0.0
+        },
+        {
+          "seed": 23,
+          "failure_id": "F076",
+          "control_id": "VM-02",
+          "difficulty": "evasive",
+          "keys": {
+            "vendors": [
+              "V10337"
+            ]
+          },
+          "description": "Ghost vendor: Clean master data; billed through ordinary POs raised by a colluding buyer",
+          "amount": 0.0
+        },
+        {
+          "seed": 24,
+          "failure_id": "F076",
+          "control_id": "VM-02",
+          "difficulty": "evasive",
+          "keys": {
+            "vendors": [
+              "V10337"
+            ]
+          },
+          "description": "Ghost vendor: Clean master data; billed through ordinary POs raised by a colluding buyer",
+          "amount": 0.0
+        },
+        {
+          "seed": 25,
+          "failure_id": "F076",
+          "control_id": "VM-02",
+          "difficulty": "evasive",
+          "keys": {
+            "vendors": [
+              "V10337"
+            ]
+          },
+          "description": "Ghost vendor: Clean master data; billed through ordinary POs raised by a colluding buyer",
+          "amount": 0.0
+        }
+      ],
+      "false_positives": []
+    },
+    "SOD-01": {
+      "seeded": 55,
+      "detected": 55,
+      "findings": 55,
+      "tp_strict": 55,
+      "tp_lenient": 55,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          40,
+          40
+        ],
+        "medium": [
+          10,
+          10
+        ],
+        "hard": [
+          5,
+          5
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "SOD-02": {
+      "seeded": 30,
+      "detected": 30,
+      "findings": 33,
+      "tp_strict": 33,
+      "tp_lenient": 33,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          10,
+          10
+        ],
+        "medium": [
+          10,
+          10
+        ],
+        "hard": [
+          10,
+          10
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "AC-03": {
+      "seeded": 15,
+      "detected": 15,
+      "findings": 15,
+      "tp_strict": 15,
+      "tp_lenient": 15,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          10,
+          10
+        ],
+        "medium": [
+          5,
+          5
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "GL-01": {
+      "seeded": 30,
+      "detected": 25,
+      "findings": 59,
+      "tp_strict": 25,
+      "tp_lenient": 25,
+      "decoy_hits": 34,
+      "by_difficulty": {
+        "easy": [
+          15,
+          15
+        ],
+        "medium": [
+          10,
+          10
+        ],
+        "evasive": [
+          0,
+          5
+        ]
+      },
+      "missed": [
+        {
+          "seed": 21,
+          "failure_id": "F082",
+          "control_id": "GL-01",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002375"
+            ]
+          },
+          "description": "One-off round-sum manual entry of 499,750 to account 5900",
+          "amount": 499750.0
+        },
+        {
+          "seed": 22,
+          "failure_id": "F082",
+          "control_id": "GL-01",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002375"
+            ]
+          },
+          "description": "One-off round-sum manual entry of 499,750 to account 5900",
+          "amount": 499750.0
+        },
+        {
+          "seed": 23,
+          "failure_id": "F082",
+          "control_id": "GL-01",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002375"
+            ]
+          },
+          "description": "One-off round-sum manual entry of 499,750 to account 5900",
+          "amount": 499750.0
+        },
+        {
+          "seed": 24,
+          "failure_id": "F082",
+          "control_id": "GL-01",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002375"
+            ]
+          },
+          "description": "One-off round-sum manual entry of 499,750 to account 5900",
+          "amount": 499750.0
+        },
+        {
+          "seed": 25,
+          "failure_id": "F082",
+          "control_id": "GL-01",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002375"
+            ]
+          },
+          "description": "One-off round-sum manual entry of 499,750 to account 5900",
+          "amount": 499750.0
+        }
+      ],
+      "false_positives": [
+        "GL-01-3baf19c8 [decoy] Round-sum journal JE0002341 for \u20b91,50,000",
+        "GL-01-82fbd88b [decoy] Round-sum journal JE0002343 for \u20b91,50,000",
+        "GL-01-8c41cab1 [decoy] Round-sum journal JE0002342 for \u20b91,00,000",
+        "GL-01-f26a54c0 [decoy] Round-sum journal JE0002338 for \u20b91,00,000",
+        "GL-01-fb672d7d [decoy] Round-sum journal JE0002339 for \u20b92,50,000",
+        "GL-01-294ad8d0 [decoy] Round-sum journal JE0002337 for \u20b92,50,000",
+        "GL-01-3baf19c8 [decoy] Round-sum journal JE0002341 for \u20b92,50,000",
+        "GL-01-82fbd88b [decoy] Round-sum journal JE0002343 for \u20b91,50,000",
+        "GL-01-8c41cab1 [decoy] Round-sum journal JE0002342 for \u20b95,00,000",
+        "GL-01-9b38930f [decoy] Round-sum journal JE0002344 for \u20b92,50,000",
+        "GL-01-ae73275a [decoy] Round-sum journal JE0002340 for \u20b93,00,000",
+        "GL-01-f26a54c0 [decoy] Round-sum journal JE0002338 for \u20b92,00,000",
+        "GL-01-fb672d7d [decoy] Round-sum journal JE0002339 for \u20b95,00,000",
+        "GL-01-294ad8d0 [decoy] Round-sum journal JE0002337 for \u20b92,00,000",
+        "GL-01-3baf19c8 [decoy] Round-sum journal JE0002341 for \u20b91,50,000",
+        "GL-01-82fbd88b [decoy] Round-sum journal JE0002343 for \u20b92,50,000",
+        "GL-01-8c41cab1 [decoy] Round-sum journal JE0002342 for \u20b91,00,000",
+        "GL-01-9b38930f [decoy] Round-sum journal JE0002344 for \u20b95,00,000",
+        "GL-01-ae73275a [decoy] Round-sum journal JE0002340 for \u20b95,00,000",
+        "GL-01-f26a54c0 [decoy] Round-sum journal JE0002338 for \u20b95,00,000",
+        "GL-01-fb672d7d [decoy] Round-sum journal JE0002339 for \u20b91,50,000",
+        "GL-01-3baf19c8 [decoy] Round-sum journal JE0002341 for \u20b95,00,000",
+        "GL-01-82fbd88b [decoy] Round-sum journal JE0002343 for \u20b91,50,000",
+        "GL-01-9b38930f [decoy] Round-sum journal JE0002344 for \u20b91,50,000",
+        "GL-01-ae73275a [decoy] Round-sum journal JE0002340 for \u20b92,50,000",
+        "GL-01-fb672d7d [decoy] Round-sum journal JE0002339 for \u20b92,00,000",
+        "GL-01-294ad8d0 [decoy] Round-sum journal JE0002337 for \u20b91,50,000",
+        "GL-01-3baf19c8 [decoy] Round-sum journal JE0002341 for \u20b92,00,000",
+        "GL-01-82fbd88b [decoy] Round-sum journal JE0002343 for \u20b91,50,000",
+        "GL-01-8c41cab1 [decoy] Round-sum journal JE0002342 for \u20b92,50,000",
+        "GL-01-9b38930f [decoy] Round-sum journal JE0002344 for \u20b93,00,000",
+        "GL-01-ae73275a [decoy] Round-sum journal JE0002340 for \u20b93,00,000",
+        "GL-01-f26a54c0 [decoy] Round-sum journal JE0002338 for \u20b91,00,000",
+        "GL-01-fb672d7d [decoy] Round-sum journal JE0002339 for \u20b92,00,000"
+      ]
+    },
+    "GL-02": {
+      "seeded": 35,
+      "detected": 30,
+      "findings": 30,
+      "tp_strict": 30,
+      "tp_lenient": 30,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          10,
+          10
+        ],
+        "medium": [
+          10,
+          10
+        ],
+        "hard": [
+          10,
+          10
+        ],
+        "evasive": [
+          0,
+          5
+        ]
+      },
+      "missed": [
+        {
+          "seed": 21,
+          "failure_id": "F089",
+          "control_id": "GL-02",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002382"
+            ]
+          },
+          "description": "Sunday entry inside the month-end close window, approved by a second person",
+          "amount": 75510.55
+        },
+        {
+          "seed": 22,
+          "failure_id": "F089",
+          "control_id": "GL-02",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002382"
+            ]
+          },
+          "description": "Sunday entry inside the month-end close window, approved by a second person",
+          "amount": 93984.49
+        },
+        {
+          "seed": 23,
+          "failure_id": "F089",
+          "control_id": "GL-02",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002382"
+            ]
+          },
+          "description": "Sunday entry inside the month-end close window, approved by a second person",
+          "amount": 43794.74
+        },
+        {
+          "seed": 24,
+          "failure_id": "F089",
+          "control_id": "GL-02",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002382"
+            ]
+          },
+          "description": "Sunday entry inside the month-end close window, approved by a second person",
+          "amount": 43487.19
+        },
+        {
+          "seed": 25,
+          "failure_id": "F089",
+          "control_id": "GL-02",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002382"
+            ]
+          },
+          "description": "Sunday entry inside the month-end close window, approved by a second person",
+          "amount": 35153.12
+        }
+      ],
+      "false_positives": []
+    },
+    "GL-03": {
+      "seeded": 10,
+      "detected": 10,
+      "findings": 10,
+      "tp_strict": 10,
+      "tp_lenient": 10,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          5,
+          5
+        ],
+        "hard": [
+          5,
+          5
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    }
+  },
+  "dev": {
+    "AP-01": {
+      "seeded": 6,
+      "detected": 6,
+      "findings": 6,
+      "tp_strict": 6,
+      "tp_lenient": 6,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          6,
+          6
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "AP-02": {
+      "seeded": 8,
+      "detected": 6,
+      "findings": 6,
+      "tp_strict": 6,
+      "tp_lenient": 6,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          2,
+          2
+        ],
+        "medium": [
+          2,
+          2
+        ],
+        "evasive": [
+          0,
+          2
+        ],
+        "hard": [
+          2,
+          2
+        ]
+      },
+      "missed": [
+        {
+          "seed": 1,
+          "failure_id": "F013",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000000719",
+              "2000003165"
+            ],
+            "invoices": [
+              "5100000825",
+              "5100003584"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 11152.98
+        },
+        {
+          "seed": 1,
+          "failure_id": "F014",
+          "control_id": "AP-02",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000000328",
+              "2000003166"
+            ],
+            "invoices": [
+              "5100000369",
+              "5100003585"
+            ]
+          },
+          "description": "Re-billed with a new invoice number and an amount 1-3% higher, paid twice",
+          "amount": 36578.68
+        }
+      ],
+      "false_positives": []
+    },
+    "AP-03": {
+      "seeded": 11,
+      "detected": 9,
+      "findings": 9,
+      "tp_strict": 9,
+      "tp_lenient": 9,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          3,
+          3
+        ],
+        "medium": [
+          3,
+          3
+        ],
+        "hard": [
+          3,
+          3
+        ],
+        "evasive": [
+          0,
+          2
+        ]
+      },
+      "missed": [
+        {
+          "seed": 1,
+          "failure_id": "F028",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003597"
+            ],
+            "payments": [
+              "2000003178"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 3044.02
+        },
+        {
+          "seed": 1,
+          "failure_id": "F029",
+          "control_id": "AP-03",
+          "difficulty": "evasive",
+          "keys": {
+            "invoices": [
+              "5100003598"
+            ],
+            "payments": [
+              "2000003179"
+            ]
+          },
+          "description": "Every invoice line priced 1.1-1.8% above the PO, inside the 2% tolerance",
+          "amount": 6962.96
+        }
+      ],
+      "false_positives": []
+    },
+    "P2P-01": {
+      "seeded": 8,
+      "detected": 6,
+      "findings": 32,
+      "tp_strict": 6,
+      "tp_lenient": 6,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          2,
+          2
+        ],
+        "medium": [
+          2,
+          2
+        ],
+        "hard": [
+          2,
+          2
+        ],
+        "evasive": [
+          0,
+          2
+        ]
+      },
+      "missed": [
+        {
+          "seed": 1,
+          "failure_id": "F036",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003229",
+              "4500003230"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 500,000)",
+          "amount": 904222.53
+        },
+        {
+          "seed": 1,
+          "failure_id": "F037",
+          "control_id": "P2P-01",
+          "difficulty": "evasive",
+          "keys": {
+            "purchase_orders": [
+              "4500003231",
+              "4500003232"
+            ]
+          },
+          "description": "Two buyers each raise one PO just under the limit, same vendor, same day (limit 100,000)",
+          "amount": 185200.6
+        }
+      ],
+      "false_positives": [
+        "P2P-01-0bce5016 [fp] 3 POs to V10226 totalling \u20b92,38,609 (limit \u20b91,00,000)",
+        "P2P-01-396d1215 [fp] 2 POs to V10226 totalling \u20b91,62,074 (limit \u20b91,00,000)",
+        "P2P-01-40830f05 [fp] 2 POs to V10154 totalling \u20b96,12,874 (limit \u20b95,00,000)",
+        "P2P-01-43e8d6f6 [fp] 2 POs to V10214 totalling \u20b91,17,934 (limit \u20b91,00,000)",
+        "P2P-01-46d00e35 [fp] 2 POs to V10004 totalling \u20b91,40,372 (limit \u20b91,00,000)",
+        "P2P-01-589767d9 [fp] 3 POs to V10226 totalling \u20b92,00,342 (limit \u20b91,00,000)",
+        "P2P-01-64206b7c [fp] 2 POs to V10248 totalling \u20b91,48,339 (limit \u20b91,00,000)",
+        "P2P-01-6c3f895d [fp] 2 POs to V10109 totalling \u20b91,35,413 (limit \u20b91,00,000)",
+        "P2P-01-6d626191 [fp] 2 POs to V10247 totalling \u20b91,63,930 (limit \u20b91,00,000)",
+        "P2P-01-748fcf00 [fp] 2 POs to V10318 totalling \u20b97,33,666 (limit \u20b95,00,000)",
+        "P2P-01-83062544 [fp] 2 POs to V10154 totalling \u20b91,14,241 (limit \u20b91,00,000)",
+        "P2P-01-85eb7017 [fp] 2 POs to V10226 totalling \u20b91,68,827 (limit \u20b91,00,000)",
+        "P2P-01-866a2663 [fp] 2 POs to V10062 totalling \u20b91,49,269 (limit \u20b91,00,000)",
+        "P2P-01-90ce6199 [fp] 2 POs to V10226 totalling \u20b91,12,552 (limit \u20b91,00,000)",
+        "P2P-01-94f17e31 [fp] 2 POs to V10226 totalling \u20b98,32,881 (limit \u20b95,00,000)",
+        "P2P-01-a20cc1c8 [fp] 2 POs to V10083 totalling \u20b97,37,467 (limit \u20b95,00,000)",
+        "P2P-01-ac7dbf46 [fp] 2 POs to V10262 totalling \u20b91,27,747 (limit \u20b91,00,000)",
+        "P2P-01-ba1f332c [fp] 2 POs to V10042 totalling \u20b91,53,675 (limit \u20b91,00,000)",
+        "P2P-01-cf2ef2cf [fp] 2 POs to V10147 totalling \u20b91,45,312 (limit \u20b91,00,000)",
+        "P2P-01-d34bf19f [fp] 2 POs to V10270 totalling \u20b91,57,897 (limit \u20b91,00,000)",
+        "P2P-01-daa44b97 [fp] 2 POs to V10002 totalling \u20b91,42,151 (limit \u20b91,00,000)",
+        "P2P-01-e844510c [fp] 2 POs to V10226 totalling \u20b91,53,070 (limit \u20b91,00,000)",
+        "P2P-01-ec41b596 [fp] 2 POs to V10154 totalling \u20b91,65,504 (limit \u20b91,00,000)",
+        "P2P-01-f291a0cf [fp] 2 POs to V10042 totalling \u20b96,07,420 (limit \u20b95,00,000)",
+        "P2P-01-fd74f1f7 [fp] 2 POs to V10218 totalling \u20b91,30,336 (limit \u20b91,00,000)",
+        "P2P-01-fee81b82 [fp] 2 POs to V10154 totalling \u20b91,95,563 (limit \u20b91,00,000)"
+      ]
+    },
+    "P2P-02": {
+      "seeded": 5,
+      "detected": 5,
+      "findings": 7,
+      "tp_strict": 5,
+      "tp_lenient": 7,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          3,
+          3
+        ],
+        "medium": [
+          2,
+          2
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "VM-01": {
+      "seeded": 7,
+      "detected": 6,
+      "findings": 8,
+      "tp_strict": 6,
+      "tp_lenient": 6,
+      "decoy_hits": 2,
+      "by_difficulty": {
+        "easy": [
+          2,
+          2
+        ],
+        "medium": [
+          2,
+          2
+        ],
+        "hard": [
+          2,
+          2
+        ],
+        "evasive": [
+          0,
+          1
+        ]
+      },
+      "missed": [
+        {
+          "seed": 1,
+          "failure_id": "F069",
+          "control_id": "VM-01",
+          "difficulty": "evasive",
+          "keys": {
+            "payments": [
+              "2000003221"
+            ],
+            "vendor_changes": [
+              "CH000082"
+            ]
+          },
+          "description": "Bank account changed with a (forged) request reference just before payment, never switched back",
+          "amount": 587244.97
+        }
+      ],
+      "false_positives": [
+        "VM-01-6b8a3c4d [decoy] Om Tools Pvt Ltd: paid to a new bank account 4 day(s) after it was changed",
+        "VM-01-d6619a75 [decoy] New Hardware Pvt Ltd: paid to a new bank account 7 day(s) after it was changed"
+      ]
+    },
+    "VM-02": {
+      "seeded": 9,
+      "detected": 8,
+      "findings": 8,
+      "tp_strict": 8,
+      "tp_lenient": 8,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "medium": [
+          4,
+          4
+        ],
+        "easy": [
+          2,
+          2
+        ],
+        "hard": [
+          2,
+          2
+        ],
+        "evasive": [
+          0,
+          1
+        ]
+      },
+      "missed": [
+        {
+          "seed": 1,
+          "failure_id": "F076",
+          "control_id": "VM-02",
+          "difficulty": "evasive",
+          "keys": {
+            "vendors": [
+              "V10337"
+            ]
+          },
+          "description": "Ghost vendor: Clean master data; billed through ordinary POs raised by a colluding buyer",
+          "amount": 0.0
+        }
+      ],
+      "false_positives": []
+    },
+    "SOD-01": {
+      "seeded": 11,
+      "detected": 11,
+      "findings": 11,
+      "tp_strict": 11,
+      "tp_lenient": 11,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          8,
+          8
+        ],
+        "medium": [
+          2,
+          2
+        ],
+        "hard": [
+          1,
+          1
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "SOD-02": {
+      "seeded": 6,
+      "detected": 6,
+      "findings": 6,
+      "tp_strict": 6,
+      "tp_lenient": 6,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          2,
+          2
+        ],
+        "medium": [
+          2,
+          2
+        ],
+        "hard": [
+          2,
+          2
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "AC-03": {
+      "seeded": 3,
+      "detected": 3,
+      "findings": 3,
+      "tp_strict": 3,
+      "tp_lenient": 3,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          2,
+          2
+        ],
+        "medium": [
+          1,
+          1
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    },
+    "GL-01": {
+      "seeded": 6,
+      "detected": 5,
+      "findings": 13,
+      "tp_strict": 5,
+      "tp_lenient": 5,
+      "decoy_hits": 8,
+      "by_difficulty": {
+        "easy": [
+          3,
+          3
+        ],
+        "medium": [
+          2,
+          2
+        ],
+        "evasive": [
+          0,
+          1
+        ]
+      },
+      "missed": [
+        {
+          "seed": 1,
+          "failure_id": "F082",
+          "control_id": "GL-01",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002375"
+            ]
+          },
+          "description": "One-off round-sum manual entry of 499,750 to account 5900",
+          "amount": 499750.0
+        }
+      ],
+      "false_positives": [
+        "GL-01-294ad8d0 [decoy] Round-sum journal JE0002337 for \u20b95,00,000",
+        "GL-01-3baf19c8 [decoy] Round-sum journal JE0002341 for \u20b91,00,000",
+        "GL-01-82fbd88b [decoy] Round-sum journal JE0002343 for \u20b95,00,000",
+        "GL-01-8c41cab1 [decoy] Round-sum journal JE0002342 for \u20b91,50,000",
+        "GL-01-9b38930f [decoy] Round-sum journal JE0002344 for \u20b93,00,000",
+        "GL-01-ae73275a [decoy] Round-sum journal JE0002340 for \u20b91,00,000",
+        "GL-01-f26a54c0 [decoy] Round-sum journal JE0002338 for \u20b92,50,000",
+        "GL-01-fb672d7d [decoy] Round-sum journal JE0002339 for \u20b91,50,000"
+      ]
+    },
+    "GL-02": {
+      "seeded": 7,
+      "detected": 6,
+      "findings": 6,
+      "tp_strict": 6,
+      "tp_lenient": 6,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          2,
+          2
+        ],
+        "medium": [
+          2,
+          2
+        ],
+        "hard": [
+          2,
+          2
+        ],
+        "evasive": [
+          0,
+          1
+        ]
+      },
+      "missed": [
+        {
+          "seed": 1,
+          "failure_id": "F089",
+          "control_id": "GL-02",
+          "difficulty": "evasive",
+          "keys": {
+            "journal_entries": [
+              "JE0002382"
+            ]
+          },
+          "description": "Sunday entry inside the month-end close window, approved by a second person",
+          "amount": 91033.97
+        }
+      ],
+      "false_positives": []
+    },
+    "GL-03": {
+      "seeded": 2,
+      "detected": 2,
+      "findings": 2,
+      "tp_strict": 2,
+      "tp_lenient": 2,
+      "decoy_hits": 0,
+      "by_difficulty": {
+        "easy": [
+          1,
+          1
+        ],
+        "hard": [
+          1,
+          1
+        ]
+      },
+      "missed": [],
+      "false_positives": []
+    }
+  },
+  "clean_year_findings": {
+    "AP-01": 0,
+    "AP-02": 0,
+    "AP-03": 0,
+    "P2P-01": 18,
+    "P2P-02": 0,
+    "VM-01": 3,
+    "VM-02": 0,
+    "SOD-01": 0,
+    "SOD-02": 0,
+    "AC-03": 0,
+    "GL-01": 8,
+    "GL-02": 0,
+    "GL-03": 0
+  },
+  "ranking": {
+    "p@10": {
+      "risk_with_anomaly": 1.0,
+      "risk_without_anomaly": 1.0,
+      "amount_only": 0.9400000000000001
+    },
+    "p@25": {
+      "risk_with_anomaly": 0.992,
+      "risk_without_anomaly": 0.992,
+      "amount_only": 0.8640000000000001
+    },
+    "p@50": {
+      "risk_with_anomaly": 0.9559999999999998,
+      "risk_without_anomaly": 0.96,
+      "amount_only": 0.812
+    }
+  },
+  "auc": {
+    "AP-01/payments": 0.838940262954868,
+    "AP-02/payments": 0.733422331312853,
+    "AP-03/payments": 0.759893701912056,
+    "SOD-02/payments": 0.9913533583746649,
+    "AC-03/journal_entries": 0.5787017394993635,
+    "VM-01/payments": 0.9996516022610089,
+    "GL-01/journal_entries": 0.9847647392290249,
+    "GL-02/journal_entries": 0.9884912195418363
+  }
+}

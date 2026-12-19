@@ -1,0 +1,140 @@
+{
+  "finding_id": "P2P-01-a20cc1c8",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "2 POs to V10083 totalling \u20b97,37,467 (limit \u20b95,00,000)",
+  "severity": "medium",
+  "risk_score": 4.787,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 237466.92,
+  "keys": {
+    "purchase_orders": [
+      "4500001797",
+      "4500002543"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10083"
+    ],
+    "users": [
+      "U004"
+    ]
+  },
+  "reasoning": [
+    "Buyer U004 (RQURESHI) raised 2 POs to vendor V10083 within 3 day(s), each below the \u20b95,00,000 approval limit, totalling \u20b97,37,466.92.",
+    "PO 4500001797 on 02 Feb 2026 13:52 for \u20b93,33,307.05, approved by U013.",
+    "PO 4500002543 on 06 Feb 2026 10:44 for \u20b94,04,159.87, approved by U013.",
+    "As one order, \u20b97,37,466.92 would have needed an approver with a limit above \u20b95,00,000."
+  ],
+  "attributes": {
+    "limit": 500000.0,
+    "span_days": 3
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500001797",
+        "vendor_id": "V10083",
+        "plant": "P300",
+        "material_group": "RAW",
+        "created_by": "U004",
+        "created_at": "2026-02-02 13:52",
+        "approved_by": "U013",
+        "approved_at": "2026-02-04 17:22",
+        "total_amount": "3,33,307.05"
+      },
+      {
+        "po_id": "4500002543",
+        "vendor_id": "V10083",
+        "plant": "P300",
+        "material_group": "RAW",
+        "created_by": "U004",
+        "created_at": "2026-02-06 10:44",
+        "approved_by": "U013",
+        "approved_at": "2026-02-06 11:37",
+        "total_amount": "4,04,159.87"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500001797",
+        "line_no": "1",
+        "material": "HR coil",
+        "qty": "117.00",
+        "unit_price": "859.84",
+        "amount": "1,00,601.28"
+      },
+      {
+        "po_id": "4500001797",
+        "line_no": "2",
+        "material": "Copper wire",
+        "qty": "33.00",
+        "unit_price": "7,051.69",
+        "amount": "2,32,705.77"
+      },
+      {
+        "po_id": "4500002543",
+        "line_no": "1",
+        "material": "HR coil",
+        "qty": "147.00",
+        "unit_price": "859.84",
+        "amount": "1,26,396.48"
+      },
+      {
+        "po_id": "4500002543",
+        "line_no": "2",
+        "material": "Copper wire",
+        "qty": "35.00",
+        "unit_price": "7,051.69",
+        "amount": "2,46,809.15"
+      },
+      {
+        "po_id": "4500002543",
+        "line_no": "3",
+        "material": "HR coil",
+        "qty": "36.00",
+        "unit_price": "859.84",
+        "amount": "30,954.24"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "327055e9b3a726d70743605978b6481f320650256ca52bcbfaadf1f7c66bfa10"
+}

@@ -1,0 +1,125 @@
+{
+  "finding_id": "AP-01-7a2f3605",
+  "control_id": "AP-01",
+  "control": "Exact duplicate payments",
+  "title": "Anil Deshmukh: invoice RENT/OCT-25 paid 2 times",
+  "severity": "high",
+  "risk_score": 7.601,
+  "anomaly_percentile": 0.9886,
+  "amount_at_risk_inr": 150000.0,
+  "keys": {
+    "payments": [
+      "2000003073",
+      "2000003159"
+    ],
+    "invoices": [
+      "5100003492",
+      "5100003578"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10321"
+    ],
+    "users": [
+      "U027",
+      "U028"
+    ]
+  },
+  "reasoning": [
+    "Vendor V10321 (Anil Deshmukh) invoice number RENT/OCT-25 for \u20b91,50,000.00 was posted 2 times.",
+    "Invoice document 5100003492 posted 06 Oct 2025 by U028; paid by 2000003073 on 17 Oct 2025 to account 16563604389983.",
+    "Invoice document 5100003578 posted 08 Nov 2025 by U027; paid by 2000003159 on 11 Nov 2025 to account 16563604389983."
+  ],
+  "attributes": {},
+  "evidence": {
+    "invoices": [
+      {
+        "invoice_id": "5100003492",
+        "vendor_id": "V10321",
+        "vendor_invoice_no": "RENT/OCT-25",
+        "invoice_date": "2025-10-03",
+        "po_id": "",
+        "net_amount": "1,50,000.00",
+        "gst_amount": "0.00",
+        "gross_amount": "1,50,000.00",
+        "posted_by": "U028",
+        "posted_at": "2025-10-06 10:51",
+        "due_date": "2025-10-18"
+      },
+      {
+        "invoice_id": "5100003578",
+        "vendor_id": "V10321",
+        "vendor_invoice_no": "RENT/OCT-25",
+        "invoice_date": "2025-10-03",
+        "po_id": "",
+        "net_amount": "1,50,000.00",
+        "gst_amount": "0.00",
+        "gross_amount": "1,50,000.00",
+        "posted_by": "U027",
+        "posted_at": "2025-11-08 16:46",
+        "due_date": "2025-11-08"
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000003073",
+        "invoice_id": "5100003492",
+        "vendor_id": "V10321",
+        "amount": "1,50,000.00",
+        "bank_account": "16563604389983",
+        "ifsc": "SBIN0335888",
+        "paid_at": "2025-10-17 17:08",
+        "released_by": "U032"
+      },
+      {
+        "payment_id": "2000003159",
+        "invoice_id": "5100003578",
+        "vendor_id": "V10321",
+        "amount": "1,50,000.00",
+        "bank_account": "16563604389983",
+        "ifsc": "SBIN0335888",
+        "paid_at": "2025-11-11 17:23",
+        "released_by": "U032"
+      }
+    ]
+  },
+  "procedure": "Among paid invoices, group by vendor, invoice number (case and spaces ignored) and gross amount. Any group with more than one paid invoice is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "invoices": "bf27eb7230429561ffc0b3f694d7d262918b6c23acd00d772635eecc0bd52513",
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "1012636db0d9de67b2b02160229b2565e755693c68445af5e635ef10aa96d19e"
+}

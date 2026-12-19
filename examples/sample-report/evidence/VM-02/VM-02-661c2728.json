@@ -1,0 +1,130 @@
+{
+  "finding_id": "VM-02-661c2728",
+  "control_id": "VM-02",
+  "control": "Ghost and duplicate vendor indicators",
+  "title": "Satpura Technical Services: ghost or duplicate vendor indicators (score 5.00)",
+  "severity": "high",
+  "risk_score": 7.4697,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 298966.64,
+  "keys": {
+    "vendors": [
+      "V10334"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10334"
+    ],
+    "users": [
+      "U034"
+    ]
+  },
+  "reasoning": [
+    "Vendor V10334 (Satpura Technical Services) scored 5.00 against a threshold of 2.00; paid \u20b92,98,966.64.",
+    "[+2.00] Address '317, RING RD., NANAKHEDA, DEWAS - 459287' matches employee E1013's address '317, Ring Road, Nanakheda, Dewas - 459287'.",
+    "[+1.50] GSTIN check character is A, expected V",
+    "[+0.75] Created 15 Jul 2025 and first paid 3 day(s) later.",
+    "[+0.75] 100% of payments were for invoices with no purchase order."
+  ],
+  "attributes": {
+    "score": 5.0,
+    "signals": [
+      "employee_address",
+      "gstin_check",
+      "fast_first_payment",
+      "mostly_non_po"
+    ]
+  },
+  "evidence": {
+    "vendors": [
+      {
+        "vendor_id": "V10334",
+        "name": "Satpura Technical Services",
+        "gstin": "23QGNCU5669K1ZA",
+        "pan": "QGNCU5669K",
+        "state_code": "23",
+        "address": "317, RING RD., NANAKHEDA, DEWAS - 459287",
+        "bank_account": "12792986003152",
+        "ifsc": "HDFC0285887",
+        "payment_terms": "15",
+        "created_by": "U034",
+        "created_at": "2025-07-15 11:48"
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000003230",
+        "invoice_id": "5100003653",
+        "vendor_id": "V10334",
+        "amount": "89,062.81",
+        "bank_account": "12792986003152",
+        "ifsc": "HDFC0285887",
+        "paid_at": "2025-07-18 16:14",
+        "released_by": "U032"
+      },
+      {
+        "payment_id": "2000003231",
+        "invoice_id": "5100003654",
+        "vendor_id": "V10334",
+        "amount": "2,09,903.83",
+        "bank_account": "12792986003152",
+        "ifsc": "HDFC0285887",
+        "paid_at": "2025-08-19 16:51",
+        "released_by": "U032"
+      }
+    ],
+    "employees": [
+      {
+        "emp_id": "E1013",
+        "name": "Ayesha Tiwari",
+        "department": "Procurement",
+        "pan": "FGDPX5060H",
+        "bank_account": "48850038216281",
+        "ifsc": "SBIN0561864",
+        "address": "317, Ring Road, Nanakheda, Dewas - 459287",
+        "join_date": "2016-07-16",
+        "term_date": ""
+      }
+    ]
+  },
+  "procedure": "Score each paid vendor on indicators: bank account (current or any held earlier, from the change log) or address matching an employee, bank account or PAN shared with an older vendor record, GSTIN check-character, PAN or state mismatch, large spend with no GSTIN, first payment within days of creation, and spend mostly without POs. Vendors at or above the score threshold are exceptions; when two records share details only the newer one is scored for it.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "employees": "7a86b0f2b6e4abea20a09fd7b4dbc9a3d34f7dd58477c97c928d710b946d708a",
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "vendors": "49b54ca8f24a1103bbf7d08544ff8b7aa2b0a547539066e771d5a26dec489301"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "a9020a424daee945da9039dc518c96863a41ee0f69755d84e144b5686d9f7b1f"
+}

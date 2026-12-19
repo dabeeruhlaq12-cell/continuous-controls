@@ -1,0 +1,124 @@
+{
+  "finding_id": "AP-03-6437cf62",
+  "control_id": "AP-03",
+  "control": "Three-way match breaks that were paid",
+  "title": "Invoice 5100003588: 1 match break(s)",
+  "severity": "high",
+  "risk_score": 7.3408,
+  "anomaly_percentile": 0.8973,
+  "amount_at_risk_inr": 130542.3,
+  "keys": {
+    "invoices": [
+      "5100003588"
+    ],
+    "payments": [
+      "2000003169"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10008"
+    ],
+    "users": [
+      "U025"
+    ]
+  },
+  "reasoning": [
+    "Invoice 5100003588 (vendor V10008, PO 4500003201) was paid by 2000003169 on 30 Dec 2025.",
+    "Line 1: 47 units of MS rod billed and paid with no goods receipt on PO 4500003201/1."
+  ],
+  "attributes": {},
+  "evidence": {
+    "invoices": [
+      {
+        "invoice_id": "5100003588",
+        "vendor_id": "V10008",
+        "vendor_invoice_no": "SSP/2025-26/0468",
+        "invoice_date": "2025-12-12",
+        "po_id": "4500003201",
+        "net_amount": "1,10,629.07",
+        "gst_amount": "19,913.23",
+        "gross_amount": "1,30,542.30",
+        "posted_by": "U025",
+        "posted_at": "2025-12-13 18:12",
+        "due_date": "2026-01-11"
+      }
+    ],
+    "invoice_lines": [
+      {
+        "invoice_id": "5100003588",
+        "line_no": "1",
+        "po_line_no": "1",
+        "grn_id": "",
+        "description": "MS rod",
+        "qty": "47.00",
+        "unit_price": "2,353.81",
+        "amount": "1,10,629.07"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500003201",
+        "line_no": "1",
+        "material": "MS rod",
+        "qty": "47.00",
+        "unit_price": "2,353.81",
+        "amount": "1,10,629.07"
+      }
+    ],
+    "goods_receipts": [],
+    "payments": [
+      {
+        "payment_id": "2000003169",
+        "invoice_id": "5100003588",
+        "vendor_id": "V10008",
+        "amount": "1,30,542.30",
+        "bank_account": "55697906933330",
+        "ifsc": "ICIC0772674",
+        "paid_at": "2025-12-30 15:19",
+        "released_by": "U032"
+      }
+    ]
+  },
+  "procedure": "For every paid invoice line that references a PO line: compare the cumulative quantity billed with the quantity received on goods receipts posted before the payment, and the invoice unit price with the PO price plus the price tolerance. A line with no receipt at all, excess quantity or excess price is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "goods_receipts": "b3e7b7af83a4c39e44e1cb2966b4a9be96a80b144ea7164f5b428922f06f6463",
+      "invoice_lines": "eb0e65ef048e7ce81631a3af481d69faf3175c3a448e35cd3947c03486459f13",
+      "invoices": "bf27eb7230429561ffc0b3f694d7d262918b6c23acd00d772635eecc0bd52513",
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "8aef4e5ec1a4a39caca3fe1493fc403004f62a0bf0baa19fe132bcd7b19fd844"
+}

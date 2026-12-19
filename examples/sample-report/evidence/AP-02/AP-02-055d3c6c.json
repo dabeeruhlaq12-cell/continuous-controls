@@ -1,0 +1,141 @@
+{
+  "finding_id": "AP-02-055d3c6c",
+  "control_id": "AP-02",
+  "control": "Near-duplicate payments",
+  "title": "Possible duplicate: INV-0110 / INV-O110",
+  "severity": "high",
+  "risk_score": 7.409,
+  "anomaly_percentile": 0.9849,
+  "amount_at_risk_inr": 128469.72,
+  "keys": {
+    "payments": [
+      "2000001778",
+      "2000003164"
+    ],
+    "invoices": [
+      "5100002041",
+      "5100003583"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10185"
+    ]
+  },
+  "reasoning": [
+    "Invoice 5100002041 (Kshipra Castings Pvt Ltd, no. INV-0110, \u20b91,28,469.72, dated 02 May 2025) and invoice 5100003583 (Kshipra Castings Pvt Ltd, no. INV-O110, \u20b91,28,469.72, dated 03 May 2025) were both paid.",
+    "Normalised invoice numbers: 1NV110 and 1NV110 (identical).",
+    "Invoice dates are 1 day(s) apart; amounts are identical.",
+    "Only one of the two invoices references a goods receipt; the other has none."
+  ],
+  "attributes": {
+    "similarity": 1.0,
+    "date_gap_days": 1
+  },
+  "evidence": {
+    "invoices": [
+      {
+        "invoice_id": "5100002041",
+        "vendor_id": "V10185",
+        "vendor_invoice_no": "INV-0110",
+        "invoice_date": "2025-05-02",
+        "po_id": "4500001890",
+        "net_amount": "1,08,872.64",
+        "gst_amount": "19,597.08",
+        "gross_amount": "1,28,469.72",
+        "posted_by": "U026",
+        "posted_at": "2025-05-05 15:47",
+        "due_date": "2025-06-01"
+      },
+      {
+        "invoice_id": "5100003583",
+        "vendor_id": "V10185",
+        "vendor_invoice_no": "INV-O110",
+        "invoice_date": "2025-05-03",
+        "po_id": "",
+        "net_amount": "1,08,872.64",
+        "gst_amount": "19,597.08",
+        "gross_amount": "1,28,469.72",
+        "posted_by": "U024",
+        "posted_at": "2025-05-22 13:54",
+        "due_date": "2025-05-22"
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000001778",
+        "invoice_id": "5100002041",
+        "vendor_id": "V10185",
+        "amount": "1,28,469.72",
+        "bank_account": "57702406511735",
+        "ifsc": "HDFC0751071",
+        "paid_at": "2025-05-30 16:45",
+        "released_by": "U031"
+      },
+      {
+        "payment_id": "2000003164",
+        "invoice_id": "5100003583",
+        "vendor_id": "V10185",
+        "amount": "1,28,469.72",
+        "bank_account": "57702406511735",
+        "ifsc": "HDFC0751071",
+        "paid_at": "2025-05-23 15:49",
+        "released_by": "U030"
+      }
+    ],
+    "vendors": [
+      {
+        "vendor_id": "V10185",
+        "name": "Kshipra Castings Pvt Ltd",
+        "gstin": "23LEOCN7311J1ZT",
+        "pan": "LEOCN7311J",
+        "state_code": "23",
+        "address": "17, Sapna Sangeeta Road, Rau, Ujjain - 454586",
+        "bank_account": "57702406511735",
+        "ifsc": "HDFC0751071",
+        "payment_terms": "30",
+        "created_by": "U034",
+        "created_at": "2017-07-08 12:07"
+      }
+    ]
+  },
+  "procedure": "Compare paid invoices that go to the same vendor or the same bank account, with gross amounts within the tolerance and invoice dates within the window. Invoice numbers are normalised (financial-year tokens, 0/O and 1/I swaps, separators, leading zeros). A pair is an exception when the normalised numbers are equal, or similar with the same digit run, unless each invoice is backed by its own, different goods receipt.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "invoices": "bf27eb7230429561ffc0b3f694d7d262918b6c23acd00d772635eecc0bd52513",
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "vendors": "49b54ca8f24a1103bbf7d08544ff8b7aa2b0a547539066e771d5a26dec489301"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "686905f8acf907f1b21c0e0787cf1d528efe15b6ac25977b9ec388424de9be20"
+}

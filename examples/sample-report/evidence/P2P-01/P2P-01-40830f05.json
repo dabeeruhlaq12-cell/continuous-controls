@@ -1,0 +1,148 @@
+{
+  "finding_id": "P2P-01-40830f05",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "2 POs to V10154 totalling \u20b96,12,874 (limit \u20b95,00,000)",
+  "severity": "medium",
+  "risk_score": 4.1789,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 112874.02,
+  "keys": {
+    "purchase_orders": [
+      "4500001374",
+      "4500001867"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10154"
+    ],
+    "users": [
+      "U004"
+    ]
+  },
+  "reasoning": [
+    "Buyer U004 (RQURESHI) raised 2 POs to vendor V10154 within 2 day(s), each below the \u20b95,00,000 approval limit, totalling \u20b96,12,874.02.",
+    "PO 4500001374 on 13 Jun 2025 17:35 for \u20b93,27,443.48, approved by U013.",
+    "PO 4500001867 on 16 Jun 2025 16:22 for \u20b92,85,430.54, approved by U013.",
+    "As one order, \u20b96,12,874.02 would have needed an approver with a limit above \u20b95,00,000."
+  ],
+  "attributes": {
+    "limit": 500000.0,
+    "span_days": 2
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500001374",
+        "vendor_id": "V10154",
+        "plant": "P200",
+        "material_group": "PACK",
+        "created_by": "U004",
+        "created_at": "2025-06-13 17:35",
+        "approved_by": "U013",
+        "approved_at": "2025-06-14 12:49",
+        "total_amount": "3,27,443.48"
+      },
+      {
+        "po_id": "4500001867",
+        "vendor_id": "V10154",
+        "plant": "P300",
+        "material_group": "PACK",
+        "created_by": "U004",
+        "created_at": "2025-06-16 16:22",
+        "approved_by": "U013",
+        "approved_at": "2025-06-18 14:25",
+        "total_amount": "2,85,430.54"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500001374",
+        "line_no": "1",
+        "material": "Pallet",
+        "qty": "2,406.00",
+        "unit_price": "8.78",
+        "amount": "21,124.68"
+      },
+      {
+        "po_id": "4500001374",
+        "line_no": "2",
+        "material": "Label roll",
+        "qty": "6,131.00",
+        "unit_price": "33.22",
+        "amount": "2,03,671.82"
+      },
+      {
+        "po_id": "4500001374",
+        "line_no": "3",
+        "material": "Pallet",
+        "qty": "11,691.00",
+        "unit_price": "8.78",
+        "amount": "1,02,646.98"
+      },
+      {
+        "po_id": "4500001867",
+        "line_no": "1",
+        "material": "Pallet",
+        "qty": "17,086.00",
+        "unit_price": "8.78",
+        "amount": "1,50,015.08"
+      },
+      {
+        "po_id": "4500001867",
+        "line_no": "2",
+        "material": "Label roll",
+        "qty": "965.00",
+        "unit_price": "33.22",
+        "amount": "32,057.30"
+      },
+      {
+        "po_id": "4500001867",
+        "line_no": "3",
+        "material": "Pallet",
+        "qty": "11,772.00",
+        "unit_price": "8.78",
+        "amount": "1,03,358.16"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "13d3e922adcdd9db5c1218fb928e5e27d6a3a0ee52fe10fb5bfbab35d99248de"
+}

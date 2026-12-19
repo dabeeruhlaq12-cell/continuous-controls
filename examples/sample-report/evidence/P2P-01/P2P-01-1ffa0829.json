@@ -1,0 +1,137 @@
+{
+  "finding_id": "P2P-01-1ffa0829",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "3 POs to V10196 totalling \u20b92,29,036 (limit \u20b91,00,000)",
+  "severity": "medium",
+  "risk_score": 4.2863,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 129036.27,
+  "keys": {
+    "purchase_orders": [
+      "4500003218",
+      "4500003219",
+      "4500000907"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10196"
+    ],
+    "users": [
+      "U006"
+    ]
+  },
+  "reasoning": [
+    "Buyer U006 (UBHATT) raised 3 POs to vendor V10196 within 8 day(s), each below the \u20b91,00,000 approval limit, totalling \u20b92,29,036.27.",
+    "PO 4500003218 on 29 Jan 2026 12:04 for \u20b977,060.58, approved by U010.",
+    "PO 4500003219 on 30 Jan 2026 14:25 for \u20b965,657.26, approved by U010.",
+    "PO 4500000907 on 06 Feb 2026 15:20 for \u20b986,318.43, approved by U010.",
+    "As one order, \u20b92,29,036.27 would have needed an approver with a limit above \u20b91,00,000."
+  ],
+  "attributes": {
+    "limit": 100000.0,
+    "span_days": 8
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500003218",
+        "vendor_id": "V10196",
+        "plant": "P300",
+        "material_group": "PACK",
+        "created_by": "U006",
+        "created_at": "2026-01-29 12:04",
+        "approved_by": "U010",
+        "approved_at": "2026-01-31 17:26",
+        "total_amount": "77,060.58"
+      },
+      {
+        "po_id": "4500003219",
+        "vendor_id": "V10196",
+        "plant": "P100",
+        "material_group": "PACK",
+        "created_by": "U006",
+        "created_at": "2026-01-30 14:25",
+        "approved_by": "U010",
+        "approved_at": "2026-02-02 11:50",
+        "total_amount": "65,657.26"
+      },
+      {
+        "po_id": "4500000907",
+        "vendor_id": "V10196",
+        "plant": "P100",
+        "material_group": "PACK",
+        "created_by": "U006",
+        "created_at": "2026-02-06 15:20",
+        "approved_by": "U010",
+        "approved_at": "2026-02-09 17:22",
+        "total_amount": "86,318.43"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500000907",
+        "line_no": "1",
+        "material": "Pallet",
+        "qty": "2,937.00",
+        "unit_price": "29.39",
+        "amount": "86,318.43"
+      },
+      {
+        "po_id": "4500003218",
+        "line_no": "1",
+        "material": "Pallet",
+        "qty": "2,622.00",
+        "unit_price": "29.39",
+        "amount": "77,060.58"
+      },
+      {
+        "po_id": "4500003219",
+        "line_no": "1",
+        "material": "Pallet",
+        "qty": "2,234.00",
+        "unit_price": "29.39",
+        "amount": "65,657.26"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "78df5c995521c540a8d958f38e5402d3b9d533b2855f23af6884455d6f8c582d"
+}

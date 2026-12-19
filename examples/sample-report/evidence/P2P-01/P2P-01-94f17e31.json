@@ -1,0 +1,132 @@
+{
+  "finding_id": "P2P-01-94f17e31",
+  "control_id": "P2P-01",
+  "control": "Split purchase orders",
+  "title": "2 POs to V10226 totalling \u20b98,32,881 (limit \u20b95,00,000)",
+  "severity": "medium",
+  "risk_score": 5.0703,
+  "anomaly_percentile": 0.0,
+  "amount_at_risk_inr": 332881.1,
+  "keys": {
+    "purchase_orders": [
+      "4500001120",
+      "4500001467"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10226"
+    ],
+    "users": [
+      "U008"
+    ]
+  },
+  "reasoning": [
+    "Buyer U008 (RNAIR) raised 2 POs to vendor V10226 within 0 day(s), each below the \u20b95,00,000 approval limit, totalling \u20b98,32,881.10.",
+    "PO 4500001120 on 03 Sep 2025 10:38 for \u20b93,60,164.80, approved by U012.",
+    "PO 4500001467 on 04 Sep 2025 10:20 for \u20b94,72,716.30, approved by U013.",
+    "As one order, \u20b98,32,881.10 would have needed an approver with a limit above \u20b95,00,000."
+  ],
+  "attributes": {
+    "limit": 500000.0,
+    "span_days": 0
+  },
+  "evidence": {
+    "purchase_orders": [
+      {
+        "po_id": "4500001120",
+        "vendor_id": "V10226",
+        "plant": "P300",
+        "material_group": "LOG",
+        "created_by": "U008",
+        "created_at": "2025-09-03 10:38",
+        "approved_by": "U012",
+        "approved_at": "2025-09-04 14:38",
+        "total_amount": "3,60,164.80"
+      },
+      {
+        "po_id": "4500001467",
+        "vendor_id": "V10226",
+        "plant": "P300",
+        "material_group": "LOG",
+        "created_by": "U008",
+        "created_at": "2025-09-04 10:20",
+        "approved_by": "U013",
+        "approved_at": "2025-09-05 13:07",
+        "total_amount": "4,72,716.30"
+      }
+    ],
+    "po_lines": [
+      {
+        "po_id": "4500001120",
+        "line_no": "1",
+        "material": "Freight - part load",
+        "qty": "76.00",
+        "unit_price": "2,251.03",
+        "amount": "1,71,078.28"
+      },
+      {
+        "po_id": "4500001120",
+        "line_no": "2",
+        "material": "Freight - part load",
+        "qty": "84.00",
+        "unit_price": "2,251.03",
+        "amount": "1,89,086.52"
+      },
+      {
+        "po_id": "4500001467",
+        "line_no": "1",
+        "material": "Freight - part load",
+        "qty": "172.00",
+        "unit_price": "2,251.03",
+        "amount": "3,87,177.16"
+      },
+      {
+        "po_id": "4500001467",
+        "line_no": "2",
+        "material": "Freight - part load",
+        "qty": "38.00",
+        "unit_price": "2,251.03",
+        "amount": "85,539.14"
+      }
+    ]
+  },
+  "procedure": "For each buyer and vendor, cluster POs whose consecutive creation dates are within the window. For every approval limit, a cluster of two or more POs that are each below the limit and at least the minimum share of it, but add up to more than the limit, is an exception.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "po_lines": "2725bc6852f603735fd6603beaf283b58b5e02c4694abcd4b128b10784869cea",
+      "purchase_orders": "70e7fca049f4fec2d1cf96a7975dcc8d6119c62c07241357189d73292583ec75"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "37af4e128c49cbb7ff21a591659b8270f539d1d1bd36a3e77b711270c0865186"
+}

@@ -1,0 +1,108 @@
+{
+  "finding_id": "VM-01-0d94ea6b",
+  "control_id": "VM-01",
+  "control": "Vendor bank account changed shortly before payment",
+  "title": "Jai Coatings LLP: paid to a new bank account 4 day(s) after it was changed",
+  "severity": "medium",
+  "risk_score": 6.5668,
+  "anomaly_percentile": 1.0,
+  "amount_at_risk_inr": 597265.33,
+  "keys": {
+    "payments": [
+      "2000003219"
+    ],
+    "vendor_changes": [
+      "CH000078"
+    ]
+  },
+  "entities": {
+    "vendors": [
+      "V10001"
+    ],
+    "users": [
+      "U030",
+      "U033"
+    ]
+  },
+  "reasoning": [
+    "Vendor V10001 (Jai Coatings LLP): bank account changed from 51156432220140 to 83855381944890 by U033 on 10 Nov 2025 10:43, with no change-request reference.",
+    "Payment 2000003219 of \u20b95,97,265.33 went to the new account 4.3 day(s) later, released by U030."
+  ],
+  "attributes": {
+    "reverted": false
+  },
+  "evidence": {
+    "vendor_changes": [
+      {
+        "change_id": "CH000078",
+        "vendor_id": "V10001",
+        "field": "bank_account",
+        "old_value": "51156432220140",
+        "new_value": "83855381944890",
+        "changed_by": "U033",
+        "changed_at": "2025-11-10 10:43",
+        "request_ref": ""
+      },
+      {
+        "change_id": "CH000079",
+        "vendor_id": "V10001",
+        "field": "ifsc",
+        "old_value": "SBIN0730933",
+        "new_value": "CNRB0866987",
+        "changed_by": "U033",
+        "changed_at": "2025-11-10 10:43",
+        "request_ref": ""
+      }
+    ],
+    "payments": [
+      {
+        "payment_id": "2000003219",
+        "invoice_id": "5100003642",
+        "vendor_id": "V10001",
+        "amount": "5,97,265.33",
+        "bank_account": "83855381944890",
+        "ifsc": "CNRB0866987",
+        "paid_at": "2025-11-14 17:23",
+        "released_by": "U030"
+      }
+    ]
+  },
+  "procedure": "For each bank-account change, find payments to that vendor within the window that went to the new account. High severity when the change was reversed within the revert window; medium when the change carries no change-request reference. Changes that return a vendor to an account it used before are not counted as new changes.",
+  "thresholds": {
+    "dup_amount_tolerance": 0.005,
+    "dup_date_window_days": 15,
+    "dup_min_similarity": 0.7,
+    "price_tolerance": 0.02,
+    "qty_tolerance": 0.0,
+    "split_window_days": 7,
+    "split_min_ratio": 0.5,
+    "vendor_change_window_days": 30,
+    "bank_change_window_days": 14,
+    "bank_revert_days": 90,
+    "ghost_score_threshold": 2.0,
+    "unregistered_spend_limit": 2000000.0,
+    "new_vendor_fast_payment_days": 14,
+    "round_min_amount": 100000.0,
+    "round_unit": 10000.0,
+    "recurring_min_months": 3,
+    "business_start_hour": 7,
+    "business_end_hour": 21,
+    "weekend_days": [
+      6
+    ],
+    "close_days_before_month_end": 2,
+    "close_days_after_month_start": 4,
+    "benford_min_n": 150,
+    "benford_excess_mad": 0.006,
+    "benford_max_p": 0.001
+  },
+  "source": {
+    "dataset_fingerprint": "b91955e366d6cf66db13333a1db0830d403b0d8a81e69f4ed70a42a9cef308c4",
+    "tables": {
+      "payments": "338db1061c6ea0c4017bb9bc04917584748b2f332c9c3859a5b1e8f2dca85062",
+      "vendor_changes": "4dbb6c67f296ec6bd5d1a6e7630bb447d8fd06974f02f823e4b332b15caab7f5"
+    }
+  },
+  "tool": "continuous-controls 0.1.0",
+  "content_sha256": "e81459c78ccf37e2a21cee3fc8968ab46e2f8b3bd3e7ead1dade96d0b3e00522"
+}
